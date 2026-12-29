@@ -1,0 +1,35 @@
+name: Portal
+options:
+  bundleIdPrefix: dev.tridock
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  HEADER_SEARCH_PATHS: "$(SRCROOT)/Fare"
+  CLANG_ENABLE_OBJC_ARC: YES
+  GENERATE_INFOPLIST_FILE: YES
+targets:
+  Fare:
+    type: library.static
+    platform: iOS
+    sources: [Fare]
+  Portal:
+    type: application
+    platform: iOS
+    sources: [Portal]
+    dependencies:
+      - target: Fare
+      - sdk: UIKit.framework
+  FareTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Fare
+schemes:
+  Portal:
+    build:
+      targets:
+        Portal: all
+    test:
+      targets:
+        - FareTests

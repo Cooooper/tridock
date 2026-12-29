@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "profiles": {
+    "sample-ios": {
+      "platform": "ios",
+      "identity": "dev.tridock.Portal",
+      "options": {
+        "target": "Portal",
+        "configuration": "Debug"
+      }
+    },
+    "sample-android": {
+      "platform": "android",
+      "identity": "dev.tridock.pass",
+      "options": {
+        "task": ":app:assembleDebug"
+      }
+    },
+    "sample-harmony": {
+      "platform": "harmony",
+      "identity": "dev.tridock.boardingpass",
+      "options": {
+        "mode": "debug",
+        "target": "hap",
+        "module": "entry",
+        "product": "default",
+        "registry": "https://ohpm.openharmony.cn/ohpm/"
+      }
+    }
+  }
+}

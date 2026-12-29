@@ -1,0 +1,13 @@
+.tridock/
+out/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.ipa
+*.apk
+*.hap
+*.p12
+*.jks
+*.keystore
+*.mobileprovision

@@ -1,0 +1,12 @@
+[
+  ["invalidClock", -1, 100, 0, "INVALID"],
+  ["invalidFlight", 0, 0, 0, "INVALID"],
+  ["cancelled", 85, 100, 1, "CANCELLED"],
+  ["scheduled", 69, 100, 0, "SCHEDULED"],
+  ["openBoundary", 70, 100, 0, "BOARDING"],
+  ["boarding", 80, 100, 0, "BOARDING"],
+  ["lastCall", 89, 100, 0, "BOARDING"],
+  ["closeBoundary", 90, 100, 0, "CLOSED"],
+  ["departed", 101, 100, 0, "CLOSED"],
+  ["cancelAfterClose", 98, 100, 1, "CANCELLED"]
+]

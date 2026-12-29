@@ -1,0 +1,6 @@
+name: tridock
+version: 0.6.0
+description: Pure-Linux mobile build, SDK provisioning, arm64-apple-ios cross-compilation, standalone signing, and signed app delivery guide for TriDock.
+exclude:
+- __pycache__/
+- .DS_Store

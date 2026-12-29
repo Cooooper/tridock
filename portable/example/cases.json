@@ -1,0 +1,6 @@
+[
+  {"id":"discount","args":["18000","1500"],"expected":16500},
+  {"id":"floor","args":["100","200"],"expected":0},
+  {"id":"invalid","args":["0","-1"],"expected":-1},
+  {"id":"boundary","args":["2147483647","0"],"expected":2147483647}
+]

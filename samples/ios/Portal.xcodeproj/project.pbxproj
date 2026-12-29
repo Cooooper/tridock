@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A1FBA5EE9EB688B8240EB7C /* TDFare.m in Sources */ = {isa = PBXBuildFile; fileRef = D807F886A25B9974C3CFACFF /* TDFare.m */; };
+		114EED81DE6431B2A4B9BD18 /* FareTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 51EDC19A4AF0843794BB9CAD /* FareTests.m */; };
+		2B87C80127821716D94517A4 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A51D75F919256F1C5BC1A939 /* main.m */; };
+		337CD2F6FAAC00438F594947 /* libFare.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C39266A01D2CAE235F8B9B71 /* libFare.a */; };
+		575144CD15DEADB2D696FF0E /* libFare.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C39266A01D2CAE235F8B9B71 /* libFare.a */; };
+		6061285CD0CEE99CD14C7ECE /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DD6A8FB587975997E19F8E22 /* UIKit.framework */; };
+		FB8A8A5AEA3A0BA3873A9AE1 /* TDFare.h in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0DA9C7CA1947AF58A1731372 /* TDFare.h */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		109F2831DD104594C697D475 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 730B236D2C5B00F53117850D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 75DFE4EEDE17C4CEE3273B31;
+			remoteInfo = Fare;
+		};
+		F7A75FFA1F54BB602BEF4FA2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 730B236D2C5B00F53117850D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 75DFE4EEDE17C4CEE3273B31;
+			remoteInfo = Fare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		877E3DB3DAA2250D32E940A3 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "include/$(PRODUCT_NAME)";
+			dstSubfolderSpec = 16;
+			files = (
+				FB8A8A5AEA3A0BA3873A9AE1 /* TDFare.h in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0DA9C7CA1947AF58A1731372 /* TDFare.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TDFare.h; sourceTree = "<group>"; };
+		2E02369D801C2F210BFFA970 /* FareTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FareTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		51EDC19A4AF0843794BB9CAD /* FareTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FareTests.m; sourceTree = "<group>"; };
+		A1A334AF9706F31C81931156 /* Portal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Portal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A51D75F919256F1C5BC1A939 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		C39266A01D2CAE235F8B9B71 /* libFare.a */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = archive.ar; path = libFare.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		D807F886A25B9974C3CFACFF /* TDFare.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TDFare.m; sourceTree = "<group>"; };
+		DD6A8FB587975997E19F8E22 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5AC04C3C2DB6389096A0A836 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				575144CD15DEADB2D696FF0E /* libFare.a in Frameworks */,
+				6061285CD0CEE99CD14C7ECE /* UIKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6009B8CDA5EE2A02D811038C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				337CD2F6FAAC00438F594947 /* libFare.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		13AC0CB82A95A390C737B43D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				DD6A8FB587975997E19F8E22 /* UIKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		2EA2C136383BFFD98AA9D8BC = {
+			isa = PBXGroup;
+			children = (
+				A8B47014253CC9FB81686728 /* Fare */,
+				61851216B4FFCF80111C87E3 /* Portal */,
+				AADB5C321DCF4B43E326DCEA /* Tests */,
+				13AC0CB82A95A390C737B43D /* Frameworks */,
+				47D5A51722E1CD9234679D11 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		47D5A51722E1CD9234679D11 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2E02369D801C2F210BFFA970 /* FareTests.xctest */,
+				C39266A01D2CAE235F8B9B71 /* libFare.a */,
+				A1A334AF9706F31C81931156 /* Portal.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		61851216B4FFCF80111C87E3 /* Portal */ = {
+			isa = PBXGroup;
+			children = (
+				A51D75F919256F1C5BC1A939 /* main.m */,
+			);
+			path = Portal;
+			sourceTree = "<group>";
+		};
+		A8B47014253CC9FB81686728 /* Fare */ = {
+			isa = PBXGroup;
+			children = (
+				0DA9C7CA1947AF58A1731372 /* TDFare.h */,
+				D807F886A25B9974C3CFACFF /* TDFare.m */,
+			);
+			path = Fare;
+			sourceTree = "<group>";
+		};
+		AADB5C321DCF4B43E326DCEA /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				51EDC19A4AF0843794BB9CAD /* FareTests.m */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		014241EC4B9C32F3E2732F74 /* Portal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 53041D96C549F941E0B8577E /* Build configuration list for PBXNativeTarget "Portal" */;
+			buildPhases = (
+				C783ADED9035F74B474B1091 /* Sources */,
+				5AC04C3C2DB6389096A0A836 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				34F38D9B77ADC4DBEEA98DA2 /* PBXTargetDependency */,
+			);
+			name = Portal;
+			productName = Portal;
+			productReference = A1A334AF9706F31C81931156 /* Portal.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6CF0066338CBF14A51753398 /* FareTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B3E6B6656CA3C680514AA33B /* Build configuration list for PBXNativeTarget "FareTests" */;
+			buildPhases = (
+				5895899D277ECDC18373109A /* Sources */,
+				6009B8CDA5EE2A02D811038C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				99E76DD283F57EE0113A1650 /* PBXTargetDependency */,
+			);
+			name = FareTests;
+			productName = FareTests;
+			productReference = 2E02369D801C2F210BFFA970 /* FareTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		75DFE4EEDE17C4CEE3273B31 /* Fare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3EF1BABD15B7F7C7CBF4BA01 /* Build configuration list for PBXNativeTarget "Fare" */;
+			buildPhases = (
+				877E3DB3DAA2250D32E940A3 /* CopyFiles */,
+				172F689FB03CC3954C9C0173 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Fare;
+			productName = Fare;
+			productReference = C39266A01D2CAE235F8B9B71 /* libFare.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		730B236D2C5B00F53117850D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = F2207AFA7B1271F647E89CE4 /* Build configuration list for PBXProject "Portal" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2EA2C136383BFFD98AA9D8BC;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				75DFE4EEDE17C4CEE3273B31 /* Fare */,
+				6CF0066338CBF14A51753398 /* FareTests */,
+				014241EC4B9C32F3E2732F74 /* Portal */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		172F689FB03CC3954C9C0173 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A1FBA5EE9EB688B8240EB7C /* TDFare.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5895899D277ECDC18373109A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				114EED81DE6431B2A4B9BD18 /* FareTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C783ADED9035F74B474B1091 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B87C80127821716D94517A4 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		34F38D9B77ADC4DBEEA98DA2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 75DFE4EEDE17C4CEE3273B31 /* Fare */;
+			targetProxy = 109F2831DD104594C697D475 /* PBXContainerItemProxy */;
+		};
+		99E76DD283F57EE0113A1650 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 75DFE4EEDE17C4CEE3273B31 /* Fare */;
+			targetProxy = F7A75FFA1F54BB602BEF4FA2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		15CECFB0CACEAB660B0773BE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.FareTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		209B9A1FD2DDB2DEA3218F2A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.Fare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		36853E6FD92CB67D512D5E9F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.Portal;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3966A03065D8DF32F6CE7625 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.FareTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3B363B3A63B1F77C35029682 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.Portal;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4D2707E684557294DB9ED5FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Fare";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DBE9DCEE418AC084807B0E5B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Fare";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DC9CC77480642E7BEDB24FC4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.Fare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3EF1BABD15B7F7C7CBF4BA01 /* Build configuration list for PBXNativeTarget "Fare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				209B9A1FD2DDB2DEA3218F2A /* Debug */,
+				DC9CC77480642E7BEDB24FC4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		53041D96C549F941E0B8577E /* Build configuration list for PBXNativeTarget "Portal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				36853E6FD92CB67D512D5E9F /* Debug */,
+				3B363B3A63B1F77C35029682 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B3E6B6656CA3C680514AA33B /* Build configuration list for PBXNativeTarget "FareTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				15CECFB0CACEAB660B0773BE /* Debug */,
+				3966A03065D8DF32F6CE7625 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F2207AFA7B1271F647E89CE4 /* Build configuration list for PBXProject "Portal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D2707E684557294DB9ED5FB /* Debug */,
+				DBE9DCEE418AC084807B0E5B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 730B236D2C5B00F53117850D /* Project object */;
+}

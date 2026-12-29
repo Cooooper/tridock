@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "jobs": 4,
+  "mirrors": {
+    "gh_proxy": "",
+    "cdn": "",
+    "swift": "",
+    "conda_forge": "",
+    "ohpm": "https://ohpm.openharmony.cn/ohpm/",
+    "npm": ""
+  },
+  "sdks": {
+    "android_home": "",
+    "java_home": "",
+    "java11_home": "",
+    "harmony_home": "",
+    "ios_sdk": "",
+    "ios_ld64": "",
+    "ios_actool": "",
+    "swift_version": "6.4.4"
+  },
+  "build": {
+    "gradle_rerun": true,
+    "ios_dtrace_dof": false
+  },
+  "distribute": {
+    "host": "127.0.0.1",
+    "port": 8177
+  }
+}

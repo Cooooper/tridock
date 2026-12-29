@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		197F13E44DA399FC077165FE /* libBoardingKit.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CDE43C477FC3A00B68157889 /* libBoardingKit.a */; };
+		26EC0A73EFBC8D1F0BCD5810 /* BoardingKitTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 3644EAC7FA6B1F3376E54336 /* BoardingKitTests.m */; };
+		2A5F343E07094A2D937A2D0D /* libBoardingKit.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CDE43C477FC3A00B68157889 /* libBoardingKit.a */; };
+		43D4A00DAEC617D2197099B2 /* TDBoarding.m in Sources */ = {isa = PBXBuildFile; fileRef = F3EC0DB1A4BFF05F6C5BCBA9 /* TDBoarding.m */; };
+		8F0B4D6552EECE29FC71883F /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 266D625C4A3C06CB3252B2B4 /* UIKit.framework */; };
+		B19037AEB867FCF4B3D0AA4E /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 3AB54CF170BA7AD294E16362 /* main.m */; };
+		BBE30C42BA72D1035B3A75B8 /* TDBoarding.h in CopyFiles */ = {isa = PBXBuildFile; fileRef = 68EB58CC45CF07C906230D1F /* TDBoarding.h */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		20EF6880294B768F64E1446B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 414DED562D57DDC08C9AB815 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 880BBF2D12927B3E1BDFECEA;
+			remoteInfo = BoardingKit;
+		};
+		FB89282ADE790145975D3E14 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 414DED562D57DDC08C9AB815 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 880BBF2D12927B3E1BDFECEA;
+			remoteInfo = BoardingKit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1A50CC6E44088E0AC1C1FDE5 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "include/$(PRODUCT_NAME)";
+			dstSubfolderSpec = 16;
+			files = (
+				BBE30C42BA72D1035B3A75B8 /* TDBoarding.h in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		266D625C4A3C06CB3252B2B4 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		3644EAC7FA6B1F3376E54336 /* BoardingKitTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BoardingKitTests.m; sourceTree = "<group>"; };
+		3AB54CF170BA7AD294E16362 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		68EB58CC45CF07C906230D1F /* TDBoarding.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TDBoarding.h; sourceTree = "<group>"; };
+		6BE01E3B95073E83D36B7BEA /* BoardingPass.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BoardingPass.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		780A6A0FF3BA2DA9693762EB /* BoardingKitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BoardingKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CDE43C477FC3A00B68157889 /* libBoardingKit.a */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = archive.ar; path = libBoardingKit.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3EC0DB1A4BFF05F6C5BCBA9 /* TDBoarding.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TDBoarding.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		251EE36338077938F53B3513 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A5F343E07094A2D937A2D0D /* libBoardingKit.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1EEE056AF3D681898B3703A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				197F13E44DA399FC077165FE /* libBoardingKit.a in Frameworks */,
+				8F0B4D6552EECE29FC71883F /* UIKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		361E9D7967D0E9667338E208 /* BoardingKit */ = {
+			isa = PBXGroup;
+			children = (
+				68EB58CC45CF07C906230D1F /* TDBoarding.h */,
+				F3EC0DB1A4BFF05F6C5BCBA9 /* TDBoarding.m */,
+			);
+			path = BoardingKit;
+			sourceTree = "<group>";
+		};
+		539B3A94B8A6DE92A8F02BF5 = {
+			isa = PBXGroup;
+			children = (
+				361E9D7967D0E9667338E208 /* BoardingKit */,
+				61315AD2E97970067CD5E225 /* BoardingPass */,
+				A01D7239665AC99C590317B8 /* Tests */,
+				C6EDE32B938DCBEB93205BDA /* Frameworks */,
+				D480316832B314E892F3E9C8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		61315AD2E97970067CD5E225 /* BoardingPass */ = {
+			isa = PBXGroup;
+			children = (
+				3AB54CF170BA7AD294E16362 /* main.m */,
+			);
+			path = BoardingPass;
+			sourceTree = "<group>";
+		};
+		A01D7239665AC99C590317B8 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				3644EAC7FA6B1F3376E54336 /* BoardingKitTests.m */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		C6EDE32B938DCBEB93205BDA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				266D625C4A3C06CB3252B2B4 /* UIKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D480316832B314E892F3E9C8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				780A6A0FF3BA2DA9693762EB /* BoardingKitTests.xctest */,
+				6BE01E3B95073E83D36B7BEA /* BoardingPass.app */,
+				CDE43C477FC3A00B68157889 /* libBoardingKit.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13AF95C42D19AF249943F169 /* BoardingKitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F72A0A7F45B4ABCFCA2E342 /* Build configuration list for PBXNativeTarget "BoardingKitTests" */;
+			buildPhases = (
+				E3B3F01EE9F48D141F0E744E /* Sources */,
+				251EE36338077938F53B3513 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3127498B2D4B14D1C6967D64 /* PBXTargetDependency */,
+			);
+			name = BoardingKitTests;
+			productName = BoardingKitTests;
+			productReference = 780A6A0FF3BA2DA9693762EB /* BoardingKitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		880BBF2D12927B3E1BDFECEA /* BoardingKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E6CE991F63F56030A00DE7C7 /* Build configuration list for PBXNativeTarget "BoardingKit" */;
+			buildPhases = (
+				1A50CC6E44088E0AC1C1FDE5 /* CopyFiles */,
+				F0EEAB6529F2B662D706C5B7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BoardingKit;
+			productName = BoardingKit;
+			productReference = CDE43C477FC3A00B68157889 /* libBoardingKit.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		9EC06C957761B3CF9520F30A /* BoardingPass */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4C6F229A759E7A58559B47F /* Build configuration list for PBXNativeTarget "BoardingPass" */;
+			buildPhases = (
+				92681EA66E12F6F2A7B80F72 /* Sources */,
+				D1EEE056AF3D681898B3703A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E7300D52BD96628D87DA1D3D /* PBXTargetDependency */,
+			);
+			name = BoardingPass;
+			productName = BoardingPass;
+			productReference = 6BE01E3B95073E83D36B7BEA /* BoardingPass.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		414DED562D57DDC08C9AB815 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 7557B613C5B1E8B816BFF88D /* Build configuration list for PBXProject "BoardingPass" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 539B3A94B8A6DE92A8F02BF5;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				880BBF2D12927B3E1BDFECEA /* BoardingKit */,
+				13AF95C42D19AF249943F169 /* BoardingKitTests */,
+				9EC06C957761B3CF9520F30A /* BoardingPass */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		92681EA66E12F6F2A7B80F72 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B19037AEB867FCF4B3D0AA4E /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3B3F01EE9F48D141F0E744E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				26EC0A73EFBC8D1F0BCD5810 /* BoardingKitTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0EEAB6529F2B662D706C5B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43D4A00DAEC617D2197099B2 /* TDBoarding.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3127498B2D4B14D1C6967D64 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 880BBF2D12927B3E1BDFECEA /* BoardingKit */;
+			targetProxy = 20EF6880294B768F64E1446B /* PBXContainerItemProxy */;
+		};
+		E7300D52BD96628D87DA1D3D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 880BBF2D12927B3E1BDFECEA /* BoardingKit */;
+			targetProxy = FB89282ADE790145975D3E14 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		28FF67EAE1C787CBB0C4043A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.BoardingPass;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2A3D9B8D90D7AC444063E216 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.BoardingKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		39B58753CC1AE2D02F45D2B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/BoardingKit";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		465266192589A241CF9EFCC6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.BoardingPass;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5C9AAFFBC5B3CBC4C1FFA92A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.BoardingKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F77797E7AADFEECBF317B1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.BoardingKitTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E42185D67CAF29DFC041F7A6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/BoardingKit";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E4E25B539D1B98AE2F733CCF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tridock.BoardingKitTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6F72A0A7F45B4ABCFCA2E342 /* Build configuration list for PBXNativeTarget "BoardingKitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F77797E7AADFEECBF317B1D /* Debug */,
+				E4E25B539D1B98AE2F733CCF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7557B613C5B1E8B816BFF88D /* Build configuration list for PBXProject "BoardingPass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E42185D67CAF29DFC041F7A6 /* Debug */,
+				39B58753CC1AE2D02F45D2B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A4C6F229A759E7A58559B47F /* Build configuration list for PBXNativeTarget "BoardingPass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				465266192589A241CF9EFCC6 /* Debug */,
+				28FF67EAE1C787CBB0C4043A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E6CE991F63F56030A00DE7C7 /* Build configuration list for PBXNativeTarget "BoardingKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C9AAFFBC5B3CBC4C1FFA92A /* Debug */,
+				2A3D9B8D90D7AC444063E216 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 414DED562D57DDC08C9AB815 /* Project object */;
+}

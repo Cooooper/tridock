@@ -1,0 +1,63 @@
+diff --git a/Sources/AssetKit/BOM/BOMTree.swift b/Sources/AssetKit/BOM/BOMTree.swift
+index 4b7d9b9..7e52466 100644
+--- a/Sources/AssetKit/BOM/BOMTree.swift
++++ b/Sources/AssetKit/BOM/BOMTree.swift
+@@ -57 +57 @@ struct BOMTree {
+-        let blockSize: UInt32 = 4096
++        let blockSize = UInt32(max(4096, (16 + sorted.count * 8 + 4095) / 4096 * 4096))
+@@ -120,0 +121 @@ struct BOMTree {
++        let blockSize = max(blockSize, UInt32((16 + sorted.count * 8 + 4095) / 4096 * 4096))
+diff --git a/Sources/AssetKit/CAR/CARWriter.swift b/Sources/AssetKit/CAR/CARWriter.swift
+index 9c7b61d..cd1d67a 100644
+--- a/Sources/AssetKit/CAR/CARWriter.swift
++++ b/Sources/AssetKit/CAR/CARWriter.swift
+@@ -27 +27,17 @@ struct CARWriter: Sendable {
+-        let keys = renditions.map(RenditionKey.init(rendition:))
++        // Identifiers are local to a catalog. Use one allocation for all
++        // three lookup tables, including collisions in the short name hash.
++        guard layout.assets.count <= Int(UInt16.max) else {
++            throw CocoaError(.fileWriteOutOfSpace)
++        }
++        var used: Set<UInt16> = [0]
++        var ids: [String: UInt16] = [:]
++        for asset in layout.assets {
++            var id = UInt16(truncatingIfNeeded: FacetKeys.nameHash(asset.name))
++            while !used.insert(id).inserted { id &+= 1 }
++            ids[asset.name] = id
++        }
++        let keys = renditions.map { rendition in
++            var key = RenditionKey(rendition: rendition)
++            key.identifier = ids[rendition.name]!
++            return key
++        }
+@@ -34,0 +51,3 @@ struct CARWriter: Sendable {
++        guard Set(renditionEntries.map(\.key)).count == renditionEntries.count else {
++            throw CocoaError(.fileWriteInvalidFileName, userInfo: [NSLocalizedDescriptionKey: "Duplicate catalog rendition keys"])
++        }
+@@ -41 +60 @@ struct CARWriter: Sendable {
+-                value: FacetKeys.value(for: asset.name, kind: asset.kind)
++                value: FacetKeys.value(for: asset.name, kind: asset.kind, allocatedID: ids[asset.name])
+@@ -65 +84,3 @@ struct CARWriter: Sendable {
+-                entries: BitmapKeys.entries(for: bitmapAssets),
++                entries: bitmapAssets.map {
++                    BOMTree.InlineKeyEntry(key: UInt32(ids[$0.name]!), value: $0.descriptor)
++                },
+diff --git a/Sources/AssetKit/CAR/FacetKeys.swift b/Sources/AssetKit/CAR/FacetKeys.swift
+index e8d59bb..073f6b8 100644
+--- a/Sources/AssetKit/CAR/FacetKeys.swift
++++ b/Sources/AssetKit/CAR/FacetKeys.swift
+@@ -11 +11 @@ enum FacetKeys {
+-    static func value(for name: String, kind: Kind) -> Data {
++    static func value(for name: String, kind: Kind, allocatedID: UInt16? = nil) -> Data {
+@@ -16 +16 @@ enum FacetKeys {
+-        let identifier = UInt16(crc & 0xFFFF)
++        let identifier = allocatedID ?? UInt16(crc & 0xFFFF)
+diff --git a/Sources/AssetKit/Rendition/ImageRenderer.swift b/Sources/AssetKit/Rendition/ImageRenderer.swift
+index b2b73b0..3627294 100644
+--- a/Sources/AssetKit/Rendition/ImageRenderer.swift
++++ b/Sources/AssetKit/Rendition/ImageRenderer.swift
+@@ -122,0 +123,4 @@ enum ImageRenderer {
++        // Keep legacy icon sizes distinct from the 20pt slot.
++        case 50: return 9
++        case 57: return 10
++        case 72: return 11

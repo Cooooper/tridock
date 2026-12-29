@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+
+def _default_home():
+    if (ROOT / '.git').exists():
+        return str(ROOT / '.tridock')
+    return str(Path.home() / '.tridock')
+
+
+def _bootstrap_config():
+    os.environ.setdefault('TRIDOCK_HOME', _default_home())
+    try:
+        from config import apply_config_to_environ
+        apply_config_to_environ(home=os.environ.get('TRIDOCK_HOME'))
+    except (OSError, ValueError) as exc:
+        print(f'tridock: configuration error: {exc}', file=sys.stderr)
+        sys.exit(2)
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+    if cmd in ('-h', '--help', 'help'):
+        print("""TriDock - Pure-Linux mobile build, signing, and delivery toolchain
+  appctl      plan | build | collect | sign | publish (multi-app profiles)
+  distribute  serve | apk | ipa | hap | fetch | install | revoke | gc (signed apps)
+  project     android | harmony | ios (native builds; iOS arm64 cross only)
+  sign        check | apply (standalone package signing)
+  config      init | show | check | env (layered environment configuration)
+  env         list | plan | check | apply (managed SDK slices)
+  doctor      android | harmony | ios | all [--backend cross|compat] [--detail]
+  ios-cross   inspect-sdk | inspect-project | build-app | build-extension
+  inspect     source inventory and header audit
+  setup | module | test | app | verify   sample verification commands
+  root                                   installed resources directory
+  update | release | version             CLI version and packaging
+  <plugin>                               dispatches to tridock-<plugin> on PATH
+
+iPhoneOS device builds: env plan ios --backend cross.
+Use COMMAND --help for options. See docs/apps.md under $(tridock root).""")
+        sys.exit(0)
+    if cmd == 'root':
+        import argparse
+        argparse.ArgumentParser(prog='tridock root', description='Print the TriDock resource directory').parse_args(sys.argv[2:])
+        print(ROOT)
+        sys.exit(0)
+    if cmd in ('--version', '-v', 'version'):
+        from release_cli import main as release_main
+        sys.exit(release_main(['version']))
+    if cmd in ('update', 'release'):
+        from release_cli import main as release_main
+        sys.exit(release_main(sys.argv[1:]))
+    if cmd == 'config':
+        os.environ.setdefault('TRIDOCK_HOME', _default_home())
+        from config import main as config_main
+        sys.exit(config_main(sys.argv[2:]))
+    _bootstrap_config()
+    if cmd == 'env':
+        from recipes import main as provision_main
+        os.environ.setdefault('TRIDOCK_HOME', _default_home())
+        sys.exit(provision_main(sys.argv[2:]))
+    if cmd == 'inspect':
+        from inspect_sources import main as inspect_main
+        sys.exit(inspect_main(sys.argv[2:]))
+    if cmd == 'ios-cross':
+        from ios_cross import main as ios_cross_main
+        os.environ.setdefault('TRIDOCK_HOME', _default_home())
+        sys.exit(ios_cross_main(sys.argv[2:]))
+    if cmd == 'sign':
+        from signing import main as sign_main
+        os.environ.setdefault('TRIDOCK_HOME', _default_home())
+        sys.exit(sign_main(sys.argv[2:]))
+    if cmd == 'distribute':
+        from dist_cli import main as distribute_main
+        sys.exit(distribute_main(sys.argv[2:]))
+    if cmd == 'appctl':
+        from app_cli import main as app_main
+        os.environ.setdefault('TRIDOCK_HOME', _default_home())
+        sys.exit(app_main(sys.argv[2:]))
+    if cmd == 'project':
+        from project_build import main as project_main
+        os.environ.setdefault('TRIDOCK_HOME', _default_home())
+        sys.exit(project_main(sys.argv[2:]))
+    _RUNNER_CMDS = {'setup', 'module', 'test', 'app', 'verify', 'doctor'}
+    if cmd and cmd not in _RUNNER_CMDS and re.fullmatch(r'[a-z0-9][a-z0-9-]*', cmd):
+        plugin = shutil.which('tridock-' + cmd)
+        if plugin:
+            os.environ.setdefault('TRIDOCK_HOME', _default_home())
+            sys.exit(subprocess.run([plugin, *sys.argv[2:]]).returncode)
+    os.environ.setdefault('TRIDOCK_HOME', _default_home())
+    from runner import main
+    sys.exit(main())
