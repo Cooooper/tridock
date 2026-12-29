@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <img src="assets/icon.png" alt="TriDock Icon" width="112">
+</p>
+
+<p align="center">
   <img src="assets/banner.svg" alt="TriDock — Chaîne d'outils pur Linux pour iOS, Android et HarmonyOS" width="100%">
 </p>
 

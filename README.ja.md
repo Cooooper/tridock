@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <img src="assets/icon.png" alt="TriDock Icon" width="112">
+</p>
+
+<p align="center">
   <img src="assets/banner.svg" alt="TriDock — ピュア Linux モバイルビルド・署名・配信ツールチェーン" width="100%">
 </p>
 

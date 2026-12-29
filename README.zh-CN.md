@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <img src="assets/icon.png" alt="TriDock Icon" width="112">
+</p>
+
+<p align="center">
   <img src="assets/banner.svg" alt="TriDock — 纯 Linux 移动三端构建、交叉编译、签名与交付工具链" width="100%">
 </p>
 
