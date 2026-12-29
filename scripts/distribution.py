@@ -228,6 +228,8 @@ class Store:
         """Delete unreferenced blobs belonging solely to revoked or expired releases."""
         ts = int(time.time()) if now is None else int(now)
         with closing(self.connect()) as db, db:
+            # Serialize the whole sweep against publish(), including blob creation.
+            db.execute('BEGIN IMMEDIATE')
             db.execute('DELETE FROM tickets WHERE expires<=?', (ts,))
             active = {
                 row[0] for row in db.execute(
@@ -236,21 +238,21 @@ class Store:
                     (ts,),
                 )
             }
-        removed = 0
-        reclaimed_bytes = 0
-        for item in self.root.iterdir():
-            if not item.is_file() or item.is_symlink():
-                continue
-            if not matches(SHA, item.name):
-                continue
-            if item.name not in active:
-                try:
-                    sz = item.stat().st_size
-                    item.unlink()
-                    removed += 1
-                    reclaimed_bytes += sz
-                except OSError:
-                    pass
+            removed = 0
+            reclaimed_bytes = 0
+            for item in self.root.iterdir():
+                if not item.is_file() or item.is_symlink():
+                    continue
+                if not matches(SHA, item.name):
+                    continue
+                if item.name not in active:
+                    try:
+                        sz = item.stat().st_size
+                        item.unlink()
+                        removed += 1
+                        reclaimed_bytes += sz
+                    except OSError:
+                        pass
         return {'removed_blobs': removed, 'reclaimed_bytes': reclaimed_bytes, 'active_blobs': len(active)}
 
     def ticket(self, rid, kind='apk'):

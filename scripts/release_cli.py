@@ -212,9 +212,9 @@ def cmd_update(args):
     if args.check or up_to_date:
         print(json.dumps({**info, 'status': 'up-to-date' if up_to_date else 'update-available'}, indent=2))
         return 0
-    installer = shutil.which('tnpm') or shutil.which('npm')
+    installer = shutil.which('npm')
     if not installer:
-        print('Neither tnpm nor npm found; on bare Linux containers re-run install.sh', file=sys.stderr)
+        print('npm not found; on bare Linux containers re-run install.sh', file=sys.stderr)
         return 1
     cmd = [installer, 'install', '-g', f"{meta['name']}@{remote}", f'--registry={registry}']
     subprocess.run(cmd, check=True)
@@ -302,7 +302,7 @@ def main(argv=None):
 
     sub.add_parser('version', help='print installed TriDock version')
 
-    p_upd = sub.add_parser('update', help='check or install latest @ali/tridock from anpm')
+    p_upd = sub.add_parser('update', help='check or install latest tridock from npm')
     p_upd.add_argument('--check', action='store_true', help='check only without installing')
     p_upd.add_argument('--registry', default=None)
 

@@ -10,6 +10,7 @@ Supported build paths, subject to project-specific phases and tool availability:
 
 import argparse
 from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -28,6 +29,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 
+import config as td_config
 import products
 
 
@@ -113,7 +115,7 @@ def validate_pre_build_scripts(raw):
             raise ValueError(f'Unsupported pre_build_scripts runner {runner!r} (allowed: {sorted(ALLOWED_PRE_BUILD_RUNNERS)})')
         rel = entry[1].strip()
         p = Path(rel)
-        if not rel or p.is_absolute() or '..' in p.parts or any(part in ('', '.', '.git') for part in p.parts):
+        if not p.parts or p.parts[0].startswith('-') or p.is_absolute() or '..' in p.parts or any(part in ('', '.', '.git') for part in p.parts):
             raise ValueError(f'Unsafe relative pre_build script path: {rel!r}')
         out.append([runner, p.as_posix(), *[str(a) for a in entry[2:]]])
     return out
@@ -125,7 +127,7 @@ def _run_pre_build_scripts(proj, scripts, env, dry_run=False):
     records = []
     for cmd in validated:
         script_path = (proj / cmd[1]).resolve(strict=False)
-        if not script_path.is_relative_to(proj):
+        if not script_path.is_relative_to(proj) or script_path != proj / cmd[1]:
             raise ValueError(f'Pre-build script escapes project directory: {cmd[1]}')
         raw_path = proj / cmd[1]
         if raw_path.is_symlink():
@@ -160,7 +162,7 @@ def validate_pre_build_fetch(raw):
     expected = str(raw.get('expected_output') or '').strip()
     if expected:
         ep = Path(expected)
-        if ep.is_absolute() or '..' in ep.parts or any(part in ('', '.', '.git') for part in ep.parts):
+        if not ep.parts or ep.is_absolute() or '..' in ep.parts or any(part in ('', '.', '.git') for part in ep.parts):
             raise ValueError(f'Unsafe pre_build_fetch.expected_output: {expected!r}')
         expected = ep.as_posix()
     required = raw.get('required', True)
@@ -171,6 +173,8 @@ def validate_pre_build_fetch(raw):
         if not isinstance(sha, str) or not re.fullmatch(r'[0-9a-fA-F]{64}', sha.strip()):
             raise ValueError('pre_build_fetch.script_sha256 must be a 64-char hex sha256')
         sha = sha.strip().lower()
+    if parsed.scheme != 'https' and not sha:
+        raise ValueError('HTTP fetch scripts require script_sha256')
     py = str(raw.get('python') or 'python3').strip()
     if py not in ('python3', 'python'):
         raise ValueError(f'Unsupported pre_build_fetch.python runner: {py!r}')
@@ -204,10 +208,20 @@ def run_pre_build_fetch(proj, raw_cfg, env, dry_run=False):
     if str(env.get('ENABLE_INNER', 'true')).strip().lower() in ('0', 'false', 'no'):
         rec['skipped'] = 'ENABLE_INNER=false'
         return rec
+    out_path = None
+    previous = None
+    if cfg['expected_output']:
+        out_path = proj / cfg['expected_output']
+        if out_path.resolve() != out_path or (out_path.exists() and not out_path.is_file()):
+            raise ValueError('Expected a regular output file inside the project')
+        if out_path.is_file():
+            previous = products.fingerprint(out_path)
     if dry_run:
         return rec
 
     with urllib.request.urlopen(cfg['script_url'], timeout=60) as resp:
+        if not cfg['script_sha256'] and urllib.parse.urlsplit(getattr(resp, 'url', cfg['script_url'])).scheme != 'https':
+            raise ValueError('Refusing insecure fetch script redirect')
         payload = resp.read()
     if not payload or not payload.strip():
         raise RuntimeError(f"Downloaded empty pre_build_fetch script from {cfg['script_url']}")
@@ -227,10 +241,11 @@ def run_pre_build_fetch(proj, raw_cfg, env, dry_run=False):
     finally:
         tmp_script.unlink(missing_ok=True)
 
-    if cfg['expected_output']:
-        out_path = (proj / cfg['expected_output']).resolve(strict=False)
-        if not out_path.is_relative_to(proj):
-            raise ValueError(f"pre_build_fetch expected_output escapes project: {cfg['expected_output']}")
+    if out_path is not None:
+        if out_path.resolve() != out_path:
+            raise ValueError('Expected a regular output file inside the project')
+        if previous and out_path.is_file() and products.fingerprint(out_path) == previous:
+            raise RuntimeError('Fetch script did not refresh expected output: ' + str(out_path))
         if out_path.is_file() and out_path.stat().st_size > 0:
             rec['verified_output'] = {
                 'path': str(out_path),
@@ -272,7 +287,7 @@ def parse_workspace_files(raw):
             raise ValueError(f'Invalid workspace file path: {rel!r}')
         rel_str = rel.strip()
         p = Path(rel_str)
-        if p.is_absolute() or '..' in p.parts or any(part in ('', '.', '.git') for part in p.parts):
+        if not p.parts or p.is_absolute() or '..' in p.parts or any(part in ('', '.', '.git') for part in p.parts):
             raise ValueError(f'Unsafe relative workspace file path: {rel_str!r}')
         if not isinstance(content, str):
             raise ValueError(f'Workspace file content for {rel_str!r} must be a string')
@@ -287,6 +302,9 @@ def parse_workspace_files(raw):
 def _expand_workspace_template(text, variables):
     """Expand ${VAR} and ${VAR:-default} templates (supporting single-level nested defaults)."""
     def _lookup(expr):
+        key = expr.split(':-', 1)[0].strip()
+        if td_config.SECRET_KEY_RE.search(key) and not key.upper().endswith(('_FILE', '_ENV')):
+            raise ValueError(f'Secret variable {key} cannot be expanded into build records')
         if ':-' in expr:
             name, default = expr.split(':-', 1)
             val = variables.get(name.strip(), '')
@@ -323,12 +341,48 @@ def _expand_workspace_template(text, variables):
 
 def render_workspace_files(raw_files, variables):
     parsed = parse_workspace_files(raw_files)
-    return {rel: _expand_workspace_template(content, variables) for rel, content in parsed.items()}
+    return parse_workspace_files({rel: _expand_workspace_template(content, variables) for rel, content in parsed.items()})
+
+
+def _replace_file(path, data, mode):
+    # Do not truncate hard-linked originals or follow a symlink left by a hook.
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        temp_path = Path(tmp.name)
+        try:
+            tmp.write(data)
+            tmp.flush()
+            os.fchmod(tmp.fileno(), mode & 0o777)
+            temp_path.replace(path)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+
+def _restore_files(backups, created_dirs):
+    errors = []
+    for target, prev_bytes, prev_mode in reversed(backups):
+        try:
+            if target.parent.resolve() != target.parent:
+                raise ValueError('Workspace directory replaced with symlink')
+            if prev_bytes is None:
+                target.unlink(missing_ok=True)
+            else:
+                _replace_file(target, prev_bytes, prev_mode)
+        except (ValueError, OSError) as exc:
+            errors.append(f'{target}: {exc}')
+    for folder in reversed(created_dirs):
+        if folder.parent.resolve() == folder.parent:
+            try:
+                folder.rmdir()
+            except OSError:
+                pass  # Retain directories populated by the build.
+    if errors:
+        raise RuntimeError('Could not restore build files: ' + ', '.join(errors))
 
 
 @contextmanager
 def staged_workspace_files(project_dir, rendered_files, dry_run=False):
     """Temporarily stage declarative build-context files inside project_dir and restore on exit."""
+    rendered_files = parse_workspace_files(rendered_files)
     if not rendered_files or dry_run:
         yield sorted(rendered_files)
         return
@@ -357,24 +411,10 @@ def staged_workspace_files(project_dir, rendered_files, dry_run=False):
                 backups.append((target, target.read_bytes(), target.stat().st_mode))
             else:
                 backups.append((target, None, None))
-            target.write_text(content, encoding='utf-8')
+            _replace_file(target, content.encode(), backups[-1][2] or 0o600)
         yield sorted(rendered_files)
     finally:
-        for target, prev_bytes, prev_mode in reversed(backups):
-            try:
-                if prev_bytes is None:
-                    target.unlink(missing_ok=True)
-                else:
-                    target.write_bytes(prev_bytes)
-                    if prev_mode is not None:
-                        os.chmod(target, prev_mode)
-            except OSError:
-                pass
-        for folder in reversed(created_dirs):
-            try:
-                folder.rmdir()
-            except OSError:
-                pass
+        _restore_files(backups, created_dirs)
 
 
 def _run_or_plan(cmd, cwd, env, dry_run=False):
@@ -446,7 +486,7 @@ def _detect_android_java_home_override(proj, proc_env, sys_props):
 @contextmanager
 def _staged_harmony_rc(home_dir, ohpm_reg=None, ohpm_args=(), npm_reg=None, dry_run=False):
     """Transactionally ensure ~/.ohpm/.ohpmrc and ~/.npmrc match configured registries for hvigorw."""
-    if dry_run:
+    if dry_run or not (ohpm_reg or npm_reg):
         yield
         return
     home_path = Path(home_dir).resolve()
@@ -455,19 +495,22 @@ def _staged_harmony_rc(home_dir, ohpm_reg=None, ohpm_args=(), npm_reg=None, dry_
 
     def _stage_file(target, desired_text):
         parent = target.parent
+        if parent.is_symlink() or target.is_symlink():
+            raise ValueError(f'Refusing to replace linked registry config: {target}')
         if not parent.exists():
             parent.mkdir(parents=True, exist_ok=True)
             created_dirs.append(parent)
-        if target.is_symlink():
-            return
         prev = target.read_bytes() if target.is_file() else None
         prev_mode = target.stat().st_mode if target.is_file() else None
         if prev is not None and prev.decode('utf-8', errors='replace') == desired_text:
             return
         backups.append((target, prev, prev_mode))
-        target.write_text(desired_text, encoding='utf-8')
+        _replace_file(target, desired_text.encode(), 0o600)
 
+    home_path.mkdir(parents=True, exist_ok=True)
+    lock = os.open(home_path, os.O_RDONLY)
     try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
         if ohpm_reg:
             strict_false = False
             args_list = [str(a) for a in ohpm_args]
@@ -503,21 +546,39 @@ def _staged_harmony_rc(home_dir, ohpm_reg=None, ohpm_args=(), npm_reg=None, dry_
 
         yield
     finally:
-        for target, prev_bytes, prev_mode in reversed(backups):
-            try:
-                if prev_bytes is None:
-                    target.unlink(missing_ok=True)
-                else:
-                    target.write_bytes(prev_bytes)
-                    if prev_mode is not None:
-                        os.chmod(target, prev_mode)
-            except OSError:
-                pass
-        for folder in reversed(created_dirs):
-            try:
-                folder.rmdir()
-            except OSError:
-                pass
+        try:
+            _restore_files(backups, created_dirs)
+        finally:
+            os.close(lock)
+
+
+@contextmanager
+def _fresh_outputs(project, paths):
+    """Keep previous products outside build/ while forcing a fresh package."""
+    originals = products.snapshot(paths)
+    if not originals:
+        yield
+        return
+    backup_dir = Path(tempfile.mkdtemp(prefix='.tridock-previous-', dir=project))
+    saved = {}
+    success = False
+    try:
+        for path in originals:
+            backup = backup_dir / str(len(saved))
+            path.replace(backup)
+            saved[path] = backup
+        yield
+        success = True
+    finally:
+        for path, backup in saved.items():
+            if path.parent.resolve() != path.parent:
+                raise ValueError(f'Output directory changed. Original retained at {backup}')
+            if success and path.is_file() and not path.is_symlink():
+                backup.unlink()
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                backup.replace(path)
+        backup_dir.rmdir()
 
 
 def build_android_project(project_dir, task=':app:assembleDebug', module=None, gradle_args=(),
@@ -566,7 +627,7 @@ def build_android_project(project_dir, task=':app:assembleDebug', module=None, g
     if any(m in ('.', '..') for m in parts):
         raise ValueError('Invalid module')
     variant = match[2].lower()
-    want_suffixes = ('.aab', '.apk', '.aar') if re.search(r'(?:^|:)bundle[A-Z]', task) else ('.apk', '.aar')
+    want_suffixes = ('.aab',) if re.search(r'(?:^|:)bundle[A-Z]', task) else ('.apk', '.aar')
 
     def _output_roots():
         if parts:
@@ -589,8 +650,10 @@ def build_android_project(project_dir, task=':app:assembleDebug', module=None, g
 
     def candidates():
         for output in _output_roots():
+            if output.resolve() != output:
+                raise ValueError('Refusing linked Android output directory')
             for path in output.glob('**/*'):
-                if path.suffix not in want_suffixes or not path.resolve().is_relative_to(output.resolve()):
+                if path.suffix not in want_suffixes or path.resolve() != path:
                     continue
                 dirs = path.relative_to(output).parts[1:-1]
                 if (''.join(dirs).lower() == variant or
@@ -598,12 +661,6 @@ def build_android_project(project_dir, task=':app:assembleDebug', module=None, g
                     yield path
 
     rerun = proc_env.get('TRIDOCK_GRADLE_RERUN', '1').strip().lower() not in ('0', 'false', 'no')
-    before = products.snapshot(candidates()) if not dry_run else {}
-    if not dry_run and not rerun:
-        # Clear stale matching artifacts when incremental Gradle mode is enabled so fresh outputs are verified.
-        for stale in list(before):
-            stale.unlink(missing_ok=True)
-        before = {}
     cmd = [gradle_bin, '--no-daemon', '--stacktrace']
     if rerun:
         cmd.append('--rerun-tasks')
@@ -619,8 +676,10 @@ def build_android_project(project_dir, task=':app:assembleDebug', module=None, g
         if fetch_step:
             steps.append(fetch_step)
         steps.extend(_run_pre_build_scripts(proj, pre_build_scripts, proc_env, dry_run=dry_run))
-        steps.append(_run_or_plan(cmd, proj, proc_env, dry_run=dry_run))
-        verified = [] if dry_run else products.collect(candidates(), before, task)
+        before = products.snapshot(candidates()) if rerun and not dry_run else {}
+        with _fresh_outputs(proj, candidates() if not rerun and not dry_run else ()):
+            steps.append(_run_or_plan(cmd, proj, proc_env, dry_run=dry_run))
+            verified = [] if dry_run else products.collect(candidates(), before, task)
 
     return {
         'platform': 'android',
@@ -668,19 +727,19 @@ def build_harmony_project(project_dir, mode='debug', product='default',
     unset_keys = _apply_unset_env(proc_env, unset_env)
     props = parse_kv_pairs(hvigor_props, label='hvigor_props')
 
-    ohpm_reg = registry or os.getenv(
+    ohpm_reg = registry or proc_env.get(
         'TRIDOCK_OHPM_REGISTRY',
         'https://ohpm.openharmony.cn/ohpm/',
     )
     effective_npm_reg = npm_registry or proc_env.get('TRIDOCK_NPM_REGISTRY') or None
     if effective_npm_reg:
-        proc_env.setdefault('npm_config_registry', effective_npm_reg)
+        proc_env['npm_config_registry'] = effective_npm_reg
     steps = []
     rendered_ws = render_workspace_files(workspace_files, proc_env)
     rc_home = Path(proc_env.get('HOME', str(Path.home())))
     with staged_workspace_files(proj, rendered_ws, dry_run=dry_run), _staged_harmony_rc(
         rc_home,
-        ohpm_reg=ohpm_reg if (registry or os.getenv('TRIDOCK_OHPM_REGISTRY')) else None,
+        ohpm_reg=ohpm_reg if (registry or proc_env.get('TRIDOCK_OHPM_REGISTRY')) else None,
         ohpm_args=ohpm_args,
         npm_reg=effective_npm_reg,
         dry_run=dry_run,
@@ -726,16 +785,12 @@ def build_harmony_project(project_dir, mode='debug', product='default',
             roots.append(build / product / 'outputs' / product)
         def candidates():
             return (p for output in roots for p in output.rglob('*.' + target)
-                    if p.resolve().is_relative_to(output))
-        if not dry_run:
-            # Remove previously packaged target outputs so hvigor re-emits fresh artifacts on repeat builds
-            # while still compiling incrementally and rejecting builds that emit nothing.
-            for stale in list(candidates()):
-                if stale.is_file() and not stale.is_symlink():
-                    stale.unlink(missing_ok=True)
-        before = products.snapshot(candidates()) if not dry_run else {}
-        steps.append(_run_or_plan(hv_cmd, proj, proc_env, dry_run=dry_run))
-        verified = [] if dry_run else products.collect(candidates(), before, target)
+                    if p.resolve() == p)
+        with _fresh_outputs(proj, candidates() if not dry_run else ()):
+            steps.append(_run_or_plan(hv_cmd, proj, proc_env, dry_run=dry_run))
+            verified = [] if dry_run else products.collect(candidates(), {}, target)
+            if target in ('hap', 'hsp') and any(row['module'] != (module or 'entry') for row in verified):
+                raise ValueError(f'{target.upper()} module does not match requested target')
         if len(verified) > 1:
             # hvigor emits paired <stem>-unsigned.<ext> and <stem>-signed.<ext> when project signingConfigs
             # are configured; keep the signed artifact and drop only its paired unsigned twin.
@@ -753,8 +808,6 @@ def build_harmony_project(project_dir, mode='debug', product='default',
             ]
             if filtered:
                 verified = filtered
-    if target in ('hap', 'hsp') and any(row['module'] != (module or 'entry') for row in verified):
-        raise ValueError(f'{target.upper()} module does not match requested target')
 
     return {
         'platform': 'harmony',
@@ -785,14 +838,34 @@ def _find_xcodeproj(proj_dir):
     return projs[0]
 
 
+@contextmanager
+def _ios_environment(env):
+    """Scope in-process compiler tool lookup to the same environment used for planning."""
+    changed = {k for k in os.environ.keys() | env.keys() if os.environ.get(k) != env.get(k)}
+    previous = {k: os.environ.get(k) for k in changed}
+
+    def apply(values):
+        for key in changed:
+            if values.get(key) is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = values[key]
+
+    try:
+        apply(env)
+        yield
+    finally:
+        apply(previous)
+
+
 def build_ios_project(project_dir, configuration='Debug', target=None,
-                      pod_mode='install', pod_tool='auto', release_type=None, fast_mode=True,
+                      pod_mode='install', release_type=None, fast_mode=True,
                       pod_args=(), build_settings=None, xcconfig_files=(), env=None,
                       unset_env=(), workspace_files=None, pre_build_scripts=(),
                       pre_build_fetch=None,
                       custom_bundle_id=None, custom_display_name=None,
                       strip_framework_headers=True, strip_symbols=None,
-                      out=None, dry_run=False, keep_going=False, link_only=False, xcodeproj=None):
+                      out=None, dry_run=False, keep_going=False, link_only=False, xcodeproj=None, pod_tool='auto'):
     proj = Path(project_dir).resolve()
     if not proj.is_dir():
         raise FileNotFoundError(f'iOS project directory not found: {proj}')
@@ -873,13 +946,15 @@ def build_ios_project(project_dir, configuration='Debug', target=None,
                 resolved = settings()  # CocoaPods may update xcconfig files.
         if not dry_run:
             import ios_project
-            build = ios_project.build(
-                xcodeproj, configuration, resolved['target'], _home(), out,
-                keep_going=keep_going, link_only=link_only,
-                build_settings=parsed_settings or None, xcconfig_files=xcconfig_list,
-                custom_bundle_id=custom_bundle_id, custom_display_name=custom_display_name,
-                strip_framework_headers=strip_framework_headers, strip_symbols=strip_symbols,
-            )
+            proc_env['TRIDOCK_IOS_SDK'] = str(sdk)
+            with _ios_environment(proc_env):
+                build = ios_project.build(
+                    xcodeproj, configuration, resolved['target'], _home(), out,
+                    keep_going=keep_going, link_only=link_only,
+                    build_settings=parsed_settings or None, xcconfig_files=xcconfig_list,
+                    custom_bundle_id=custom_bundle_id, custom_display_name=custom_display_name,
+                    strip_framework_headers=strip_framework_headers, strip_symbols=strip_symbols,
+                )
             steps.append({'action':'build','product':build['product']})
     return {
         'platform': 'ios', 'sdk': sdk_info, 'build': build, 'artifacts': [build['product']] if build else [],

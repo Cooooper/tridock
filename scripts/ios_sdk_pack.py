@@ -16,14 +16,15 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
 
 if __package__:
-    from .ios_cross import inspect_sdk, normalize_tbd_text
+    from .ios_cross import inspect_sdk, normalize_tbd_text, resolve_sdk_path
 else:
-    from ios_cross import inspect_sdk, normalize_tbd_text
+    from ios_cross import inspect_sdk, normalize_tbd_text, resolve_sdk_path
 
 
 def _sha256_file(path):
@@ -42,12 +43,14 @@ def pack_sdk(sdk_path, out_archive, include_swiftmodule_bin=False):
     if not info['ready']:
         raise ValueError('Invalid iPhoneOS SDK: ' + str(info['missing']))
     out = Path(out_archive).expanduser().resolve()
+    if out.is_relative_to(sdk):
+        raise ValueError('SDK archive must be outside the source SDK')
     out.parent.mkdir(parents=True, exist_ok=True)
 
     # Locate Apple toolchain runtime archives (libclang_rt.ios.a + libswiftCompatibility*.a)
     rt_ios = None
     swift_compat_files = []
-    if shutil.which('xcrun'):
+    if sys.platform == 'darwin' and shutil.which('xcrun'):
         active = subprocess.check_output(['xcrun', '--sdk', 'iphoneos', '--show-sdk-path'], text=True).strip()
         if not active or Path(active).resolve() != sdk:
             raise ValueError('xcrun selects another SDK. Set DEVELOPER_DIR to the matching Xcode before packing.')
@@ -169,12 +172,14 @@ def pack_sdk(sdk_path, out_archive, include_swiftmodule_bin=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--sdk', type=Path, default=None, help='Path to iPhoneOS.sdk (auto-detected via xcrun if omitted)')
+    parser.add_argument('--sdk', type=Path, default=None, help='Path to iPhoneOS.sdk (defaults to TRIDOCK_IOS_SDK or the managed SDK)')
     parser.add_argument('--out', type=Path, required=True, help='Output .tar.gz path')
     parser.add_argument('--include-swiftmodule-bin', action='store_true')
     args = parser.parse_args(argv)
-    sdk = args.sdk
-    if sdk is None:
+    sdk = resolve_sdk_path(args.sdk)
+    if not (args.sdk or os.getenv('TRIDOCK_IOS_SDK') or sdk.is_dir()):
+        if sys.platform != 'darwin' or not shutil.which('xcrun'):
+            parser.error('Provide --sdk or TRIDOCK_IOS_SDK')
         sdk = Path(subprocess.check_output(['xcrun', '--sdk', 'iphoneos', '--show-sdk-path'], text=True).strip())
     info = pack_sdk(sdk, args.out, include_swiftmodule_bin=args.include_swiftmodule_bin)
     print(json.dumps(info, indent=2))

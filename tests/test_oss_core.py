@@ -190,6 +190,7 @@ class OssCoreTests(unittest.TestCase):
         v1 = re.search(r'^version:\s*([0-9]+\.[0-9]+\.[0-9]+)', sm, re.M).group(1)
         v2 = re.search(r'^version:\s*([0-9]+\.[0-9]+\.[0-9]+)', my, re.M).group(1)
         self.assertEqual(v1, v2)
+        self.assertEqual(v1, release_cli.read_package_meta()["version"])
         for page in ROOT.rglob('*.md'):
             if '.git' in page.parts:
                 continue
@@ -258,6 +259,114 @@ class OssCoreTests(unittest.TestCase):
             dist_cli.install(ipa, '00008130-001A', rec, self.base)
         self.assertEqual(calls[0][:3], ['pymobiledevice3', 'apps', 'install'])
         self.assertEqual(calls[1][:3], ['pymobiledevice3', 'apps', 'list'])
+
+
+    def test_workspace_template_validation_and_restoration_after_hook(self):
+        for value in ('-----BEGIN ' + 'PRIVATE KEY-----', 'a' * 65537):
+            with self.assertRaises(ValueError):
+                project_build.render_workspace_files({'flag': '${INPUT}'}, {'INPUT': value})
+        with self.assertRaises(ValueError):
+            project_build.render_workspace_files({'flag': '${TRIDOCK_GIT_TOKEN}'}, {})
+        with self.assertRaises(ValueError):
+            project_build.validate_pre_build_scripts([['python3', '-c', 'pass']])
+        external = self.base / 'external'
+        flag = self.base / 'flag'
+        external.write_text('untouched')
+        flag.write_text('original')
+        with project_build.staged_workspace_files(self.base, {'flag': 'temporary'}):
+            flag.unlink()
+            flag.symlink_to(external)
+        self.assertEqual(flag.read_text(), 'original')
+        self.assertEqual(external.read_text(), 'untouched')
+        self.assertFalse(flag.is_symlink())
+
+    def test_fetch_rejects_stale_output_and_unpinned_http(self):
+        import io
+        cfg = {'script_url': 'https://example.invalid/fetch.py', 'expected_output': 'abc.sql'}
+        (self.base / 'abc.sql').write_bytes(b'old')
+        with patch('urllib.request.urlopen', return_value=io.BytesIO(b'pass')):
+            with self.assertRaisesRegex(RuntimeError, 'did not refresh'):
+                project_build.run_pre_build_fetch(self.base, cfg, dict(os.environ, ENABLE_INNER='true'))
+        with self.assertRaisesRegex(ValueError, 'script_sha256'):
+            project_build.validate_pre_build_fetch(dict(cfg, script_url='http://example.invalid/fetch.py'))
+
+    def test_old_outputs_survive_failed_repackage(self):
+        import shutil
+        (self.base / 'settings.gradle').touch()
+        (self.base / 'build-profile.json5').touch()
+        for android, name in [(True, 'app/build/outputs/apk/debug/app-debug.apk'),
+                              (False, 'entry/build/default/outputs/default/demo.hap')]:
+            path = self.base / name
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b'old')
+            def fail(cmd, *args, **kwargs):
+                if 'install' in cmd:
+                    return {}
+                self.assertFalse(path.exists())
+                shutil.rmtree(path.parent)
+                raise RuntimeError('build failed')
+            with patch.object(project_build, '_run_or_plan', side_effect=fail):
+                with self.assertRaisesRegex(RuntimeError, 'build failed'):
+                    if android:
+                        project_build.build_android_project(self.base, env={'TRIDOCK_GRADLE_RERUN': '0'})
+                    else:
+                        project_build.build_harmony_project(self.base, target='hap')
+            self.assertEqual(path.read_bytes(), b'old')
+
+    def test_bundle_task_collects_only_validated_aab_and_checks_package(self):
+        from zipfile import ZipFile
+        (self.base / 'settings.gradle').touch()
+        bundle = self.base / 'app/build/outputs/bundle/release/app-release.aab'
+        def gradle(*args, **kwargs):
+            bundle.parent.mkdir(parents=True)
+            bundle.with_suffix('.apk').touch()
+            with ZipFile(bundle, 'w') as z:
+                z.writestr('BundleConfig.pb', b'config')
+                z.writestr('base/manifest/AndroidManifest.xml', b'manifest')
+            return {}
+        with patch.object(project_build, '_run_or_plan', side_effect=gradle), \
+             patch.object(subprocess, 'run') as validate, \
+             patch.object(subprocess, 'check_output', return_value='demo.app') as dump:
+            result = project_build.build_android_project(self.base, task=':app:bundleRelease')
+            self.assertEqual(result['artifacts'], [str(bundle.resolve())])
+            self.assertIn('validate', validate.call_args.args[0])
+            self.assertIn('--xpath=/manifest/@package', dump.call_args.args[0])
+            with self.assertRaisesRegex(ValueError, 'identity'):
+                app_cli.inspect_product(dict(platform='android', identity='wrong.app'), bundle)
+
+    def test_cli_home_is_configurable_until_explicitly_set(self):
+        (self.base / '.tridock.json').write_text('{"home": "my-tools"}')
+        plugin = self.base / 'tridock-print-home'
+        plugin.write_text('#!/bin/sh\necho "$TRIDOCK_HOME"\n')
+        plugin.chmod(0o755)
+        env = {'PATH': str(self.base) + os.pathsep + os.environ['PATH'], 'HOME': str(self.base)}
+        for selected in [None, 'explicit']:
+            if selected:
+                env['TRIDOCK_HOME'] = selected
+            value = subprocess.check_output([sys.executable, '-E', '-S', ROOT / 'tridock', 'print-home'],
+                                            text=True, cwd=self.base, env=env).strip()
+            self.assertEqual(value, selected or str(self.base.resolve() / 'my-tools'))
+
+    def test_linux_installer_verifies_identity_and_both_versions_together(self):
+        import plistlib
+        ipa = self.base / 'app.ipa'
+        rec = dict(identity='dev.tridock.app', versionName='2.1', versionCode='42')
+        entry = dict(CFBundleIdentifier=rec['identity'], CFBundleShortVersionString='2.1', CFBundleVersion='42')
+        for legacy in [False, True]:
+            help_text = '-l, --list-apps' if legacy else 'list --xml'
+            def invoke(cmd, **kwargs):
+                out = help_text if '--help' in cmd else plistlib.dumps(entries).decode()
+                return subprocess.CompletedProcess(cmd, 0, stdout=out)
+            with patch.object(dist_cli.sys, 'platform', 'linux'), \
+                 patch.object(dist_cli.shutil, 'which', side_effect=lambda n: n if n in ('xcrun', 'ideviceinstaller') else None), \
+                 patch.object(dist_cli.subprocess, 'run', side_effect=invoke) as run:
+                entries = [dict(entry, CFBundleVersion='43'), dict(entry, CFBundleIdentifier=rec['identity']+'.beta')]
+                with self.assertRaisesRegex(ValueError, 'version mismatch'):
+                    dist_cli.install(ipa, 'unit-device', rec, self.base)
+                entries = [entry]
+                dist_cli.install(ipa, 'unit-device', rec, self.base)
+                self.assertEqual(run.call_args_list[-2].args[0][3], '-i' if legacy else 'install')
+                self.assertIn('xml' if legacy else '--xml', run.call_args.args[0])
 
 
 if __name__ == '__main__':

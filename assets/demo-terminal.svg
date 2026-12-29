@@ -36,12 +36,12 @@
   <circle cx="24" cy="20" r="6" fill="#FF5F56"/>
   <circle cx="44" cy="20" r="6" fill="#FFBD2E"/>
   <circle cx="64" cy="20" r="6" fill="#27C93F"/>
-  <text x="480" y="25" text-anchor="middle" class="t dim" font-size="12.5">runner@ubuntu-24.04-x86_64: ~/workspace/myapp — TriDock v0.6.0</text>
+  <text x="480" y="25" text-anchor="middle" class="t dim" font-size="12.5">runner@ubuntu-24.04-x86_64: ~/workspace/myapp — TriDock v0.6.1</text>
 
   <!-- Step 1: uname -->
   <g class="s1">
     <text x="26" y="74" class="t"><tspan class="p">$</tspan><tspan class="c"> uname -sm &amp;&amp; tridock --version</tspan></text>
-    <text x="26" y="96" class="t dim">Linux x86_64 · tridock 0.6.0 (Python 3.12 stdlib-only)</text>
+    <text x="26" y="96" class="t dim">Linux x86_64 · tridock 0.6.1 (Python 3.12 stdlib-only)</text>
   </g>
 
   <!-- Step 2: sdk inspect -->

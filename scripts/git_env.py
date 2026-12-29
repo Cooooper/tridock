@@ -4,10 +4,13 @@ import re
 import sys
 
 
+DEFAULT_HOST = 'github.com'
+
+
 def _git_host(env):
     raw = (env.get('TRIDOCK_GIT_HOST') or '').strip()
     if not raw:
-        return 'github.com'
+        return DEFAULT_HOST
     if not re.fullmatch(r'[A-Za-z0-9.-]+(?::[0-9]{1,5})?', raw):
         raise ValueError(f'Invalid TRIDOCK_GIT_HOST: {raw!r}')
     return raw
@@ -15,8 +18,7 @@ def _git_host(env):
 
 def configure(env):
     # Keep tokens out of git URLs, config keys, logs, and repository remotes.
-    token_var = 'TRIDOCK_GIT_TOKEN' if env.get('TRIDOCK_GIT_TOKEN') else 'TRIDOCK_GITLAB_TOKEN'
-    user_var = 'TRIDOCK_GIT_USER' if env.get('TRIDOCK_GIT_USER') else 'TRIDOCK_GITLAB_USER'
+    token_var, user_var = 'TRIDOCK_GIT_TOKEN', 'TRIDOCK_GIT_USER'
     if env.get(token_var):
         host = _git_host(env)
         index = int(env.get('GIT_CONFIG_COUNT', '0'))

@@ -131,10 +131,25 @@ class IosCrossTests(unittest.TestCase):
 
     def test_sdk_pack_rejects_another_toolchain(self):
         sdk = self._make_fake_sdk()
-        with patch.object(ios_sdk_pack.shutil, 'which', return_value='/usr/bin/xcrun'), \
+        with patch.object(ios_sdk_pack.sys, 'platform', 'darwin'), \
+             patch.object(ios_sdk_pack.shutil, 'which', return_value='/usr/bin/xcrun'), \
              patch.object(ios_sdk_pack.subprocess, 'check_output', return_value='/different/sdk'):
             with self.assertRaisesRegex(ValueError,'DEVELOPER_DIR'):
                 ios_sdk_pack.pack_sdk(sdk, self.root/'sdk.tgz')
+
+    def test_sdk_pack_linux_uses_selected_sdk_and_never_writes_into_it(self):
+        sdk = self._make_fake_sdk()
+        archive = self.root / 'archive.tar.gz'
+        with patch.object(ios_sdk_pack.sys, 'platform', 'linux'), \
+             patch.dict(ios_sdk_pack.os.environ, TRIDOCK_IOS_SDK=str(sdk)), \
+             patch.object(ios_sdk_pack.shutil, 'which', return_value=None), \
+             patch.object(ios_sdk_pack.subprocess, 'check_output', side_effect=AssertionError), \
+             patch('builtins.print'):
+            self.assertEqual(ios_sdk_pack.main(['--out', str(archive)]), 0)
+            with self.assertRaisesRegex(ValueError, 'outside'):
+                ios_sdk_pack.pack_sdk(sdk, sdk / 'SDKSettings.json')
+        with ios_sdk_pack.tarfile.open(archive) as tf:
+            self.assertIn('ios-sdk/SDKSettings.json', tf.getnames())
 
     def test_vfs_overlay_incremental_reuse_and_invalidation(self):
         sdk = self._make_fake_sdk()

@@ -17,10 +17,10 @@ def _default_home():
 
 
 def _bootstrap_config():
-    os.environ.setdefault('TRIDOCK_HOME', _default_home())
     try:
         from config import apply_config_to_environ
-        apply_config_to_environ(home=os.environ.get('TRIDOCK_HOME'))
+        apply_config_to_environ(home=os.environ.get('TRIDOCK_HOME') or _default_home())
+        os.environ.setdefault('TRIDOCK_HOME', _default_home())
     except (OSError, ValueError) as exc:
         print(f'tridock: configuration error: {exc}', file=sys.stderr)
         sys.exit(2)

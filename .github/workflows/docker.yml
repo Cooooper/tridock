@@ -32,8 +32,9 @@ jobs:
           IMAGE="ghcr.io/${{ github.repository_owner }}/tridock"
           IMAGE=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
           echo "$CR_PAT" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
-            TAG="${{ github.ref_name }}"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG="$GITHUB_REF_NAME"
+            [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
             docker tag tridock:ci "$IMAGE:$TAG"
             docker tag tridock:ci "$IMAGE:latest"
             docker push "$IMAGE:$TAG"

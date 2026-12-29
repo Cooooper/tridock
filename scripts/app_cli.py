@@ -247,7 +247,7 @@ def plan_or_build(row, project, out=None):
                     env_keys=result.get('env_keys', []),
                     unset_env=result.get('unset_env', []),
                     workspace_files=result.get('workspace_files', {}),
-                    builtin_aion=result.get('pre_build_fetch'))
+                    pre_build_fetch=result.get('pre_build_fetch'))
     return [('native',Path(path),None) for path in result['artifacts']]
 
 
@@ -257,6 +257,8 @@ def inspect_product(row, path, record=None):
     if pf=='ios':
         info = ipa.verify(path)
         ids = {info['bundle_id']}
+    elif pf=='android' and path.suffix == '.aab':
+        ids = {products.verify(path)['bundle']}
     elif pf=='android':
         products.verify(path)
         aapt = _find_aapt2()

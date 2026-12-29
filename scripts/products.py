@@ -2,6 +2,8 @@
 import hashlib
 import io
 import json
+import os
+import subprocess
 import re
 import sys
 import tarfile
@@ -37,6 +39,10 @@ def _archive(z, kind):
     def prefix(name, size):
         with z.open(name) as f:
             return f.read(size)
+    if kind == 'aab':
+        require(all(name in names and z.getinfo(name).file_size for name in
+                    ('BundleConfig.pb', 'base/manifest/AndroidManifest.xml')), 'Invalid AAB')
+        return {}
     if kind == 'apk':
         require(prefix('AndroidManifest.xml', 4) == b'\x03\x00\x08\x00', 'invalid binary manifest')
         dex = [n for n in names if re.fullmatch(r'classes\d*\.dex', n)]
@@ -86,6 +92,18 @@ def verify(path):
     else:
         with ZipFile(path) as z:
             info = _archive(z, path.suffix[1:])
+    if path.suffix == '.aab':
+        # aapt2 badging expects an APK. Let bundletool validate the protobuf
+        # manifests, splits and package name from the actual app bundle.
+        tool = os.getenv('TRIDOCK_BUNDLETOOL') or 'bundletool'
+        cmd = ['java', '-jar', tool] if tool.endswith('.jar') else [tool]
+        bundle = '--bundle=' + str(path.resolve())
+        subprocess.run([*cmd, 'validate', bundle], check=True, stdout=sys.stderr)
+        identity = subprocess.check_output([*cmd, 'dump', 'manifest', bundle, '--module=base',
+                                            '--xpath=/manifest/@package'], text=True).strip()
+        require(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(?:[.][A-Za-z][A-Za-z0-9_]*)+', identity),
+                'Invalid AAB package name')
+        info['bundle'] = identity
     result = dict(info, path=str(path), bytes=before[2], sha256=digest(path))
     require(before == fingerprint(path), 'product changed during validation')
     return result

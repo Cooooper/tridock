@@ -1,6 +1,6 @@
 ---
 name: tridock
-version: 0.6.0
+version: 0.6.1
 description: Pure-Linux mobile build, SDK provisioning, arm64-apple-ios cross-compilation, standalone signing, and signed app delivery guide for TriDock.
 compatibility: Linux orchestration requires Python 3.10+. Android and HarmonyOS use x86_64. iPhoneOS cross supports Linux x86_64 and aarch64.
 ---

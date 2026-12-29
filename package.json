@@ -1,6 +1,6 @@
 {
   "name": "tridock",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "TriDock - Pure-Linux mobile build, arm64-apple-ios cross-compilation, signing, and delivery toolchain",
   "license": "Apache-2.0",
   "bin": {

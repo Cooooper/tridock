@@ -36,6 +36,8 @@ Copy [examples/apps.json](../examples/apps.json) into your workspace and configu
 | `android` | `applicationId` | `task` (required), `module` (e.g. `app` for multi-split root tasks), `gradle_args`, `gradle_properties` (`-P`), `gradle_sys_props` (`-D`), `env`, `unset_env`, `workspace_files`, `pre_build_scripts`, `pre_build_fetch` |
 | `harmony` | `bundleName` | `target` (`hap`/`app`/`hsp`), `mode`, `module`, `product`, `registry`, `npm_registry`, `ohpm_args`, `hvigor_sync`, `hvigor_args`, `hvigor_props` (`-p`), `env`, `unset_env`, `workspace_files`, `pre_build_scripts`, `pre_build_fetch` |
 
+For Android `bundle<Variant>` tasks, install `bundletool` on PATH or set `TRIDOCK_BUNDLETOOL` to its executable or standalone JAR. TriDock validates the AAB and the base manifest package. APK signing and device installation require an APK.
+
 ### Sample Plans
 
 ```bash

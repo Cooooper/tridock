@@ -18,7 +18,7 @@ body:
     id: host
     attributes:
       label: Host OS, Architecture & TriDock Version
-      placeholder: "Ubuntu 24.04 x86_64, Python 3.12, tridock 0.6.0"
+      placeholder: "Ubuntu 24.04 x86_64, Python 3.12, tridock 0.6.1"
     validations:
       required: true
   - type: textarea
