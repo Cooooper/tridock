@@ -1,5 +1,9 @@
 FROM ubuntu:24.04
 
+LABEL org.opencontainers.image.source="https://github.com/Cooooper/tridock" \
+      org.opencontainers.image.description="TriDock pure-Linux mobile build, signing and delivery toolchain" \
+      org.opencontainers.image.licenses="Apache-2.0"
+
 ENV DEBIAN_FRONTEND=noninteractive \
     TRIDOCK_HOME=/var/cache/tridock
 
