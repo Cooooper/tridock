@@ -8,7 +8,10 @@
   },
   "files": [
     "LICENSE",
+    "README.fr.md",
+    "README.ja.md",
     "README.md",
+    "README.zh-CN.md",
     "bin/tridock.js",
     "docs/apps.md",
     "docs/distribution.md",
