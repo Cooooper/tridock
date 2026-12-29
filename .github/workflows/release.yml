@@ -1,0 +1,50 @@
+name: Release Standalone CLI
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run isolated unit & portable tests
+        run: |
+          python3 -E -S -m unittest discover -s tests -v
+          python3 -E -S -m unittest discover -s portable -v
+      - name: Build and verify standalone tarball
+        run: |
+          python3 -E -S tridock release --pack-only --out-dir dist
+          (cd dist && sha256sum tridock-*.tar.gz latest.json > SHA256SUMS)
+          ls -lh dist/
+          cat dist/latest.json
+      - name: Verify tag matches package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PKG_VER=$(python3 -E -S -c "import json; print(json.load(open('package.json'))['version'])")
+          test "$TAG_VER" = "$PKG_VER" || (echo "Tag $TAG_VER != package.json $PKG_VER" && exit 1)
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/tridock-*.tar.gz dist/latest.json dist/SHA256SUMS --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/tridock-*.tar.gz dist/latest.json dist/SHA256SUMS \
+              --title "TriDock $GITHUB_REF_NAME" \
+              --generate-notes
+          fi

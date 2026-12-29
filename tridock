@@ -36,6 +36,7 @@ if __name__ == '__main__':
   sign        check | apply (standalone package signing)
   config      init | show | check | env (layered environment configuration)
   env         list | plan | check | apply (managed SDK slices)
+  sdk         inspect | pack (authorized iPhoneOS SDK preparation)
   doctor      android | harmony | ios | all [--backend cross|compat] [--detail]
   ios-cross   inspect-sdk | inspect-project | build-app | build-extension
   inspect     source inventory and header audit
@@ -74,6 +75,22 @@ Use COMMAND --help for options. See docs/apps.md under $(tridock root).""")
         from ios_cross import main as ios_cross_main
         os.environ.setdefault('TRIDOCK_HOME', _default_home())
         sys.exit(ios_cross_main(sys.argv[2:]))
+    if cmd == 'sdk':
+        os.environ.setdefault('TRIDOCK_HOME', _default_home())
+        sub = sys.argv[2] if len(sys.argv) > 2 else ''
+        if sub in ('', '-h', '--help', 'help'):
+            print("""TriDock SDK helper (authorized iPhoneOS SDK inspection & packing)
+  tridock sdk inspect [--sdk DIR] [--min-os VER]
+  tridock sdk pack --sdk DIR --out ARCHIVE.tar.gz""")
+            sys.exit(0)
+        if sub == 'inspect':
+            from ios_cross import main as ios_cross_main
+            sys.exit(ios_cross_main(['inspect-sdk', *sys.argv[3:]]))
+        if sub == 'pack':
+            from ios_sdk_pack import main as pack_main
+            sys.exit(pack_main(sys.argv[3:]))
+        print(f'tridock sdk: unknown action {sub!r} (expected inspect or pack)', file=sys.stderr)
+        sys.exit(2)
     if cmd == 'sign':
         from signing import main as sign_main
         os.environ.setdefault('TRIDOCK_HOME', _default_home())

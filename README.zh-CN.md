@@ -5,28 +5,124 @@
   <a href="README.fr.md">Français</a>
 </p>
 
-# TriDock
+<p align="center">
+  <img src="assets/banner.svg" alt="TriDock — 纯 Linux 移动三端构建、交叉编译、签名与交付工具链" width="100%">
+</p>
 
-**纯 Linux 移动三端构建、交叉编译、独立签名与交付工具链**
+<p align="center">
+  <a href="https://github.com/Cooooper/tridock/actions/workflows/ci.yml"><img src="https://github.com/Cooooper/tridock/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Cooooper/tridock/releases"><img src="https://img.shields.io/github/v/release/Cooooper/tridock?include_prereleases&color=38BDF8" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License"></a>
+  <a href="docs/environment.md"><img src="https://img.shields.io/badge/Python-3.10%2B_纯标准库-3776AB.svg" alt="Python stdlib only"></a>
+  <a href="https://codespaces.new/Cooooper/tridock"><img src="https://img.shields.io/badge/Open_in-GitHub_Codespaces-24292F?logo=github" alt="Open in GitHub Codespaces"></a>
+</p>
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.10%2B_纯标准库-3776AB.svg)](docs/environment.md)
-[![Platforms](https://img.shields.io/badge/Platforms-iOS_%7C_Android_%7C_HarmonyOS-2ea44f.svg)](docs/solution-overview.md)
+<h3 align="center">在纯 Linux 上构建、交叉编译、独立签名、结构审计并 USB 真机安装真实生产级 iOS（<code>.xcodeproj</code> + CocoaPods）、Android 与 HarmonyOS 应用——无需 Mac，无需 Xcode，零第三方 Python 依赖。</h3>
 
-TriDock 是一套零第三方 Python 依赖（`python3 -E -S` 纯标准库）的工程编排工具链，用于在 **纯 Linux 环境** 下完成 **iPhoneOS（`arm64-apple-ios`）、Android 与 HarmonyOS** 三端模块及整包的构建、测试、链接、打包、独立签名与可信交付——**无需 Mac 硬件，无需 Xcode**。
-
-**[使用指南](docs/apps.md)** · [分层架构](docs/solution-overview.md) · [iPhoneOS 交叉编译](docs/ios-architecture.md) · [环境与 glibc](docs/environment.md) · [Linux 独立签名](docs/signing.md) · [内测分发](docs/distribution.md) · [跨端逻辑验证](docs/portable.md) · [Agent Skill](skills/tridock/SKILL.md)
+<p align="center">
+  <a href="#30-秒快速上手"><b>快速上手</b></a> ·
+  <a href="#为什么选择-tridock方案对比"><b>方案对比</b></a> ·
+  <a href="#为-ai-coding-agent-而生"><b>AI Agent 支持</b></a> ·
+  <a href="docs/apps.md"><b>使用指南</b></a> ·
+  <a href="docs/ios-architecture.md"><b>iOS 交叉编译</b></a> ·
+  <a href="ROADMAP.md"><b>路线图</b></a> ·
+  <a href="skills/tridock/SKILL.md"><b>Agent Skill</b></a>
+</p>
 
 ---
 
-## 为什么选择 TriDock
+<p align="center">
+  <img src="assets/demo-terminal.svg" alt="TriDock 纯 Linux iOS 构建、签名与 USB 安装演示" width="94%">
+</p>
 
-传统移动端研发与 CI 往往需要同时维护昂贵的 macOS 构建集群（iOS）与异构 Linux 节点（Android / HarmonyOS），且构建脚本、签名私钥和发布凭据容易混在同一个节点。TriDock 在标准 Linux 节点上统一三端交付流程，并固化严格的安全与产物审计边界：
+## 为什么做 TriDock？
 
-- **纯 Linux 端到端**：在 Linux（`x86_64` / `aarch64`）上完成 `arm64-apple-ios` 编译、链接、资源处理、IPA 组装与由内向外代码签名，无需 Mac/Xcode。
-- **零外部 Python 依赖**：全部编排脚本可在 `python3 -E -S` 下直接运行，不依赖 `pip` 包，避免环境漂移。
-- **编译 / 签名 / 交付严格解耦**：编译节点不挂载签名私钥与上传凭据；各阶段通过不可变制品 + `.json` 回执 + SHA-256 摘要交接。
-- **以产物实证替代退出码**：退出码为 `0` 不代表交付成功；每个产物必须通过底层结构审计（64 位 Mach-O + `LC_CODE_SIGNATURE`、DEX + `aapt2`、`module.json` + PANDA 字节码）。
+几乎所有移动团队与 AI Coding Agent 都面临同一堵墙：**Android 与鸿蒙在 Linux 上成本极低，但 iOS 迫使 CI 绑定昂贵的 macOS 构建集群（约为 Linux 机器成本的 10 倍），同时也把运行在 Linux 云沙箱中的 AI Agent 彻底挡在移动端闭环验证之外。**
+
+市面上的 Linux iOS 工具大多仅支持纯 SwiftPM 新项目。**TriDock 专为真实大型生产应用而生**：支持存量 `.xcodeproj` 工程、**400+ CocoaPods**（ObjC / C++ / Swift 混编、预编译静/动态 Framework、LLVM Bitcode 归档）、Android 多动态分包 Gradle 工程以及 HarmonyOS `hvigorw` 工程，且全部编排代码仅依赖 **Python 标准库（`python3 -E -S`）**。
+
+### 生产级实测规模（纯 Linux `x86_64`）
+
+| 维度 | 标准 Linux 节点真实大型工程验证 |
+|---|---|
+| **大型 iOS 整包（`arm64-apple-ios`）** | **400+ CocoaPods**（ObjC / C++ / Swift 混编）→ 约 230 MB 已签名 IPA，纯 Linux **约 6 分钟**产出（`ld64.lld` + `zsign`） |
+| **大型 Android 整包** | 多分包 Gradle 构建 → 约 225 MB 已签名 APK，**约 3.8 分钟**（`apksigner` + `zipalign` + DEX 审计） |
+| **大型 HarmonyOS 整包** | `ohpm` + `hvigorw` → 约 400 MB 已签名 HAP，**约 6.6 分钟**（`hap-sign-tool` + PANDA 字节码审计） |
+| **CI 算力成本** | 相比 macOS 云构建节点 **降低约 10 倍**（标准 Linux 容器，零 Mac 硬件） |
+| **运行依赖** | **0 第三方 pip 包**（Python 3.9–3.14 标准库直接运行） |
+
+---
+
+## 为什么选择 TriDock（方案对比）
+
+| 核心能力 | **TriDock** | `xtool` | macOS 云构建节点 |
+|---|---|---|---|
+| **100% 纯 Linux 运行（无需 Mac / Xcode）** | **支持**（`x86_64` & `aarch64`） | 支持（SwiftPM 项目） | 不支持（需 macOS） |
+| **真实 `.xcodeproj` + CocoaPods + ObjC/C++/Swift** | **支持**（4 层 `.xcconfig`、VFS、Bitcode） | 仅 `Package.swift` | 支持 |
+| **Android + HarmonyOS 三端统一编排** | **支持**（统一 CLI 与回执协议） | 仅 iOS | 需拆两套体系 |
+| **构建 / 签名 / 交付安全隔离** | **支持**（独立签名节点、`memfd` 内存传私钥） | 单机 | 通常混布 |
+| **产物二进制结构审计（Mach-O / DEX / HAP）** | **支持**（拒绝以退出码 0 充当证据） | 基础检查 | 需自建 |
+| **Linux 直连 USB 安装到 iPhone** | **支持**（`pymobiledevice3` / `ideviceinstaller`） | 支持 | `devicectl`（仅 macOS） |
+| **CI 算力成本** | **1×（标准 Linux）** | 1×（Linux） | **~10×（macOS）** |
+
+---
+
+## 为 AI Coding Agent 而生
+
+如今绝大多数 AI 编程助手（Claude Code、Codex、Cursor、OpenCode、Gemini CLI）运行在 **Linux 容器或云沙箱** 中——它们能写移动端代码，却无法自己编译、链接、签名和验包。
+
+TriDock 让 AI Agent 在 Linux 里直接打通移动端交付闭环：
+- **确定性 JSON 契约**：`plan`、`doctor`、`build`、`sign`、`publish` 均输出结构化 JSON 与 SHA-256 回执。
+- **分层自愈诊断**：`tridock doctor --detail --no-cache` 精确区分宿主机工具、受管切片和外部 SDK 缺口，避免盲目试错。
+- **零环境漂移**：`python3 -E -S` 纯标准库运行，彻底免疫容器内 virtualenv / pip 冲突。
+- **内置 Agent Skill**：开箱即用的 [skills/tridock/SKILL.md](skills/tridock/SKILL.md) 与分阶段排障手册。
+
+---
+
+## 30 秒快速上手
+
+### 方式一：零 Node 一键安装（Linux / macOS）
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Cooooper/tridock/main/install.sh | bash
+tridock --version
+```
+
+### 方式二：Docker 镜像即刻体验
+
+```bash
+docker run --rm ghcr.io/cooooper/tridock:latest tridock --version
+```
+
+### 方式三：GitHub Codespaces 一键云端打开
+
+点击 [![Open in GitHub Codespaces](https://img.shields.io/badge/Open_in-GitHub_Codespaces-24292F?logo=github)](https://codespaces.new/Cooooper/tridock) 即可进入预装好环境的 Ubuntu 24.04 容器。
+
+### 方式四：源码运行与三端示例验证
+
+```bash
+git clone https://github.com/Cooooper/tridock.git
+cd tridock
+export PATH="$PWD:$PATH"
+KIT=$(tridock root)
+
+# 只读验证随仓附带的三端示例计划（不下载移动 SDK）
+tridock appctl plan --config "$KIT/examples/apps.json" --profile sample-ios --project "$KIT/samples/ios"
+tridock appctl plan --config "$KIT/examples/apps.json" --profile sample-android --project "$KIT/lab/android"
+tridock appctl plan --config "$KIT/examples/apps.json" --profile sample-harmony --project "$KIT/lab/harmony"
+```
+
+### 准备合规授权的 iPhoneOS SDK（`tridock sdk`）
+
+```bash
+# 从已有授权 iPhoneOS.sdk 打包最小化规范 sysroot
+tridock sdk pack --sdk /path/to/iPhoneOS.sdk --out iPhoneOS-min.tar.gz
+
+# 在任意 Linux 构建机上自检
+export TRIDOCK_IOS_SDK=/sdk/iPhoneOS.sdk
+tridock sdk inspect --min-os 15.0
+tridock doctor ios --backend cross --detail --no-cache
+```
 
 ---
 
@@ -38,7 +134,7 @@ flowchart LR
     B --> C["appctl build<br/>Linux 构建节点"]
     C --> D["产物结构审计<br/>Mach-O / DEX / HAP + SHA-256"]
     D --> E["appctl sign<br/>独立签名节点"]
-    E --> F["appctl publish / distribute<br/>回读校验交付"]
+    E --> F["appctl publish / distribute<br/>回读校验交付与 USB 真机安装"]
 ```
 
 ---
@@ -47,114 +143,28 @@ flowchart LR
 
 | 平台 | 核心能力 | 产物结构审计 |
 |---|---|---|
-| **iPhoneOS（`arm64-apple-ios`）** | 授权 SDK 预检、内容哈希 `.tbd` 规范化缓存、大小写不敏感 Clang VFS 覆盖层、4 层 Xcode `buildSettings`/`.xcconfig` 合并（支持 `$(inherited)`）、CocoaPods 解析、LLVM Bitcode 物化、`ld64.lld`/`cctools ld64` 链接、Fat Framework 瘦身、纯 Python `.xcstrings` 编译、可选 AssetKit `Assets.car`、内嵌 Framework 开发头文件剥离、`zsign` 由内向外签名 | 64 位 Mach-O `arm64`、`platform=ios`、`minos`、`LC_CODE_SIGNATURE`、CMS 签名与权限核验 |
-| **Android** | 增量 SDK / Build Tools / Gradle 切片部署、多动态分包任务的 `module` 定向产物收敛、失效 `org.gradle.java.home` 自动回退本机 JDK（自动识别 JDK 11 / `MaxPermSize`）、`-P`/`-D` 参数、`apksigner` + 自动 `zipalign` | 二进制 `AndroidManifest.xml`、主/多 DEX 校验、`aapt2 dump badging`、签名前后业务文件逐字节一致 |
-| **HarmonyOS** | 受管 HarmonyOS CLI 工具、`ohpm` + `hvigorw`（`hap`/`app`/`hsp`/`har`）、任意 `buildMode`、构建期事务性托管 `~/.ohpm/.ohpmrc` 与 `~/.npmrc` 并在退出后还原、同目录 `-signed`/`-unsigned` 双产物去重、`hap-sign-tool` 签名 | `module.json` `bundleName`、PANDA `ets/modules.abc`、`resources.index`、OpenSSL CMS `.p7b` 校验 |
+| **iPhoneOS（`arm64-apple-ios`）** | `tridock sdk inspect\|pack`、内容哈希 `.tbd` 缓存、大小写不敏感 Clang VFS、4 层 Xcode `buildSettings`/`.xcconfig` 合并、CocoaPods 解析、LLVM Bitcode 物化、`ld64.lld`/`cctools ld64` 链接、Fat Framework 瘦身、纯 Python `.xcstrings`、AssetKit `Assets.car`、AIR Metal 重链接、Framework 开发头文件剥离、`zsign` 由内向外签名 | 64 位 Mach-O `arm64`、`platform=ios`、`minos`、`LC_CODE_SIGNATURE`、CMS 与权限核验 |
+| **Android** | 增量 SDK / Build Tools / Gradle 切片、多分包 `module` 定向收敛、失效 `org.gradle.java.home` 自动回退本机 JDK（识别 JDK 11 / `MaxPermSize`）、`-P`/`-D` 参数、`apksigner` + `zipalign` | 二进制 `AndroidManifest.xml`、主/多 DEX 校验、`aapt2 dump badging`、非 `META-INF` 逐字节一致 |
+| **HarmonyOS** | 受管 HarmonyOS CLI、`ohpm` + `hvigorw`（`hap`/`app`/`hsp`/`har`）、任意 `buildMode`、构建期事务性托管 `~/.ohpm/.ohpmrc` & `~/.npmrc` 并退出还原、`-signed`/`-unsigned` 双产物去重、`hap-sign-tool` 签名 | `module.json` `bundleName`、PANDA `ets/modules.abc`、`resources.index`、OpenSSL CMS `.p7b` 校验 |
 
 ---
 
-## 快速开始
+## 文档、插件与测试
 
-Linux 环境需 **Python 3.10+**（macOS 可在 Python 3.9+ 下运行静态规划与单元测试）。
-
-```bash
-git clone https://github.com/Cooooper/tridock.git
-cd tridock
-export PATH="$PWD:$PATH"
-KIT=$(tridock root)
-
-tridock --version
-tridock appctl --help
-tridock env plan ios --backend cross
-```
-
-验证随仓附带的三端示例计划（只读规划，不下载移动 SDK）：
+- **[使用指南](docs/apps.md)** · **[分层架构](docs/solution-overview.md)** · **[iPhoneOS 交叉编译](docs/ios-architecture.md)**
+- **[环境与 glibc](docs/environment.md)** · **[Linux 独立签名](docs/signing.md)** · **[内测分发与 USB 安装](docs/distribution.md)** · **[跨端逻辑验证](docs/portable.md)**
+- **[路线图](ROADMAP.md)** · **[贡献指南](CONTRIBUTING.md)** · **[安全策略](SECURITY.md)**
+- **外部插件扩展**：任何未知子命令 `tridock <plugin>` 自动查找并转发 `PATH` 中的 `tridock-<plugin>`，将团队专属工具链与开源核心彻底解耦。
 
 ```bash
-tridock appctl plan --config "$KIT/examples/apps.json" --profile sample-ios --project "$KIT/samples/ios"
-tridock appctl plan --config "$KIT/examples/apps.json" --profile sample-android --project "$KIT/lab/android"
-tridock appctl plan --config "$KIT/examples/apps.json" --profile sample-harmony --project "$KIT/lab/harmony"
-```
-
----
-
-## 分层配置与命令行单次覆盖
-
-### 统一分层配置（`tridock config`）
-
-配置按以下优先级从低到高合并：
-1. `$TRIDOCK_HOME/config.json`（节点默认配置）
-2. `<工程或祖先目录>/.tridock.json`（仓库级配置）
-3. `$TRIDOCK_CONFIG`（显式指定配置文件）
-4. 当前进程环境变量（最高优先级，始终生效）
-
-校验器会强制拒绝在配置文件中内联密钥（`*_TOKEN`、`*_PASSWORD`、`*_SECRET`、`*_PRIVATE_KEY`）。配置模板见 [examples/tridock-config.json](examples/tridock-config.json)。
-
-```bash
-tridock config init --out "$TRIDOCK_HOME/config.json"
-tridock config check
-tridock config show
-```
-
-### 单次构建覆盖与事务性上下文文件
-
-无需修改 `apps.json` 或污染业务代码仓，可在命令行直接按次覆盖构建参数：
-
-```bash
-tridock appctl build --config "$CFG" --profile "$PROFILE" --project "$PROJECT" \
-  --set configuration=Release \
-  --build-setting "ASSETCATALOG_COMPILER_APPICON_NAME=AppIconBeta" \
-  --env APP_VERSION=1.0.0 \
-  --prop channel=beta \
-  --workspace-file "build.flag=1" \
-  --out "$OUT"
-```
-
-通过 `workspace_files` / `--workspace-file` 声明的临时上下文文件会在构建期间自动写入并展开模板，构建结束或异常退出时自动删除或还原。
-
----
-
-## 独立签名与可信交付
-
-```bash
-# 1. 在独立签名节点对原件签名（强校验输入摘要与签名后产物）
-tridock appctl sign --config "$CFG" --profile "$PROFILE" \
-  --receipt "$BUILD_RECEIPT" --receipt-sha256 "$BUILD_RECEIPT_SHA256" \
-  --sha256 "$BUILD_SHA256" --signing /run/secrets/signing.json --out "$WORK/signed"
-
-# 2. 交付至目录、HTTPS PUT 或自定义上传适配器，并强制回读完整文件校验 SHA-256
-tridock appctl publish --config "$CFG" --profile "$PROFILE" \
-  --receipt "$SIGNED_RECEIPT" --receipt-sha256 "$SIGNED_RECEIPT_SHA256" \
-  --sha256 "$SIGNED_SHA256" --destination /run/config/destination.json
-```
-
-此外，`tridock distribute` 提供轻量级已签名整包内测分发服务（`serve`、`apk|ipa|hap`、`fetch`、`install`、`revoke`），支持双端独立验签与短时下载票据，详见 [docs/distribution.md](docs/distribution.md)。
-
----
-
-## 外部插件扩展机制
-
-为保持开源核心纯净，任何未知子命令 `tridock <plugin>` 会自动查找并转发给 `PATH` 中的可执行插件 `tridock-<plugin>`。企业或团队专属的依赖管理器、内部发布流均可作为外部插件挂载，无需侵入核心代码。
-
----
-
-## 运行测试
-
-```bash
-# 隔离核心单元测试（禁用 site-packages 与环境变量泄漏）
 python3 -E -S -m unittest discover -s tests -v
-
-# Portable 跨端纯逻辑契约测试
 python3 -E -S -m unittest discover -s portable -v
-
-# 校验 npm 打包白名单
-npm pack --dry-run --json
 ```
 
 ---
 
 ## 许可证与第三方 SDK 声明
 
-本项目基于 [Apache License 2.0](LICENSE) 开源。
+本项目基于 [Apache License 2.0](LICENSE) 开源。TriDock **不包含也不再分发** 任何专有平台 SDK 或签名证书；用户须遵守各厂商许可协议自行合法获取。
 
-TriDock **不包含也不再分发** 任何专有平台 SDK 或签名证书材料。用户须自行遵守各厂商许可协议，独立合法获取 Apple `iPhoneOS.sdk`、Android SDK、HarmonyOS SDK 及相应签名证书。
+如果 TriDock 帮你省下了 Mac 集群成本，或打通了 Linux 下的移动端交付，欢迎点亮一颗 **Star**！

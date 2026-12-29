@@ -7,9 +7,13 @@
 TriDock never distributes Apple SDKs. Provide a read-only authorized `iPhoneOS.sdk` via `TRIDOCK_IOS_SDK` (or archive via `TRIDOCK_IOS_SDK_URL` + `TRIDOCK_IOS_SDK_SHA256`), and optionally lock the SDK version via `TRIDOCK_IOS_SDK_VERSION`:
 
 ```bash
+# Pack a minimal normalized sysroot once from your authorized Xcode SDK
+tridock sdk pack --sdk /path/to/iPhoneOS.sdk --out iPhoneOS-min.tar.gz
+
+# Inspect and verify on any Linux build host
 export TRIDOCK_HOME="$HOME/.tridock"
 export TRIDOCK_IOS_SDK=/sdk/iPhoneOS.sdk
-tridock ios-cross inspect-sdk --min-os 15.0
+tridock sdk inspect --min-os 15.0
 tridock env check ios --backend cross
 tridock doctor ios --backend cross --detail --no-cache
 ```

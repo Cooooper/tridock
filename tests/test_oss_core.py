@@ -24,6 +24,7 @@ from scripts import (
     app_cli,
     config,
     delivery,
+    dist_cli,
     git_env,
     ios_cross,
     ios_project,
@@ -219,6 +220,44 @@ class OssCoreTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(tgz.read_bytes()).hexdigest(), manifest['sha256'])
         with tarfile.open(tgz, 'r:gz') as tf:
             self.assertEqual(release_cli.audit_pack_paths(tf.getnames()), [])
+
+    def test_sdk_cli_linux_usb_install_and_visual_assets(self):
+        # Verify brand & demo SVG assets exist and are valid XML
+        for rel in ('assets/banner.svg', 'assets/demo-terminal.svg'):
+            p = ROOT / rel
+            self.assertTrue(p.is_file(), rel)
+            self.assertIn('<svg', p.read_text(encoding='utf-8'))
+
+        # Verify top-level tridock sdk --help
+        help_out = subprocess.check_output(
+            [sys.executable, '-E', '-S', str(ROOT / 'tridock'), 'sdk', '--help'],
+            text=True,
+        )
+        self.assertIn('tridock sdk inspect', help_out)
+        self.assertIn('tridock sdk pack', help_out)
+
+        # Verify Linux USB iPhone install fallback via pymobiledevice3
+        ipa = self.base / 'demo.ipa'
+        ipa.write_bytes(b'PK\x03\x04')
+        rec = {'identity': 'dev.tridock.app', 'versionName': '1.0.0', 'versionCode': '42'}
+        calls = []
+
+        def fake_which(name):
+            return '/usr/bin/pymobiledevice3' if name == 'pymobiledevice3' else None
+
+        def fake_run(cmd, timeout=None, capture_output=True, text=True):
+            calls.append(list(cmd))
+            if 'list' in cmd:
+                return subprocess.CompletedProcess(
+                    cmd, 0, stdout=json.dumps({'dev.tridock.app': {'CFBundleShortVersionString': '1.0.0', 'CFBundleVersion': '42'}}), stderr=''
+                )
+            return subprocess.CompletedProcess(cmd, 0, stdout='ok', stderr='')
+
+        with patch.object(dist_cli.shutil, 'which', side_effect=fake_which), \
+                patch.object(dist_cli.subprocess, 'run', side_effect=fake_run):
+            dist_cli.install(ipa, '00008130-001A', rec, self.base)
+        self.assertEqual(calls[0][:3], ['pymobiledevice3', 'apps', 'install'])
+        self.assertEqual(calls[1][:3], ['pymobiledevice3', 'apps', 'list'])
 
 
 if __name__ == '__main__':

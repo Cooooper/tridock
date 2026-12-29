@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new capability, platform enhancement, or plugin hook
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What mobile build, signing, or CI workflow problem are you trying to solve on Linux?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design / CLI Interface
+      placeholder: "Describe desired flags, config keys, or audit checks."
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Engineering Boundaries Check
+      options:
+        - label: Runs purely on Linux without Mac/Xcode delegation
+        - label: Uses Python standard library only (no pip dependencies in core)
+        - label: Does not bundle proprietary SDKs or credentials

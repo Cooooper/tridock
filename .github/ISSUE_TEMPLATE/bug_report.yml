@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a build, signing, auditing, or CLI issue in TriDock
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target Platform
+      options:
+        - iPhoneOS (arm64-apple-ios cross)
+        - Android
+        - HarmonyOS
+        - Signing / Distribution
+        - CLI / Config / Environment
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host OS, Architecture & TriDock Version
+      placeholder: "Ubuntu 24.04 x86_64, Python 3.12, tridock 0.6.0"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command & Minimal Reproduction
+      placeholder: "Paste the exact tridock command and relevant config (redact any secrets)."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Doctor Output / Error Log
+      render: shell
+      placeholder: "Output of `tridock doctor <platform> --detail --no-cache` and failing step"

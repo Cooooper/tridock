@@ -1,0 +1,44 @@
+name: Container Image
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build TriDock container image
+        run: docker build -t tridock:ci .
+      - name: Smoke test inside container
+        run: |
+          docker run --rm tridock:ci tridock --version
+          docker run --rm tridock:ci tridock appctl plan \
+            --config /opt/tridock/examples/apps.json \
+            --profile sample-ios --project /opt/tridock/samples/ios
+          docker run --rm tridock:ci python3 -E -S -m unittest discover -s /opt/tridock/tests
+      - name: Push to GHCR
+        if: github.event_name == 'push'
+        env:
+          CR_PAT: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/${{ github.repository_owner }}/tridock"
+          IMAGE=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          echo "$CR_PAT" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            TAG="${{ github.ref_name }}"
+            docker tag tridock:ci "$IMAGE:$TAG"
+            docker tag tridock:ci "$IMAGE:latest"
+            docker push "$IMAGE:$TAG"
+            docker push "$IMAGE:latest"
+          else
+            docker tag tridock:ci "$IMAGE:latest"
+            docker push "$IMAGE:latest"
+          fi

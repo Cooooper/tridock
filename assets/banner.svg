@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="TriDock - Pure-Linux Mobile Build, Cross-Compilation, Signing &amp; Delivery Toolchain">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="55%" stop-color="#0B1325"/>
+      <stop offset="100%" stop-color="#090E1D"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="84%" cy="76%" r="45%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="62%" cy="14%" r="42%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="65%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111C33" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0B1222" stop-opacity="0.96"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.45"/>
+    </pattern>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="1280" height="420" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <rect width="1280" height="420" fill="url(#bg)"/>
+    <rect width="1280" height="420" fill="url(#grid)"/>
+    <rect width="1280" height="420" fill="url(#glowCyan)"/>
+    <rect width="1280" height="420" fill="url(#glowIndigo)"/>
+    <rect width="1280" height="420" fill="url(#glowEmerald)"/>
+    <rect x="0" y="0" width="1280" height="3" fill="url(#accentBar)"/>
+
+    <!-- Left Hero Block -->
+    <g transform="translate(72, 56)">
+      <!-- TriDock Geometric Emblem (3 Platforms -> 1 Linux Dock) -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="64" height="64" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+        <!-- Top dock bar (iOS) -->
+        <rect x="14" y="15" width="36" height="8" rx="4" fill="#38BDF8"/>
+        <!-- Middle dock bar (Android) -->
+        <rect x="14" y="28" width="28" height="8" rx="4" fill="#34D399"/>
+        <!-- Bottom dock bar (HarmonyOS) -->
+        <rect x="14" y="41" width="36" height="8" rx="4" fill="#818CF8"/>
+        <!-- Convergence pulse node -->
+        <circle cx="48" cy="32" r="4" fill="#F8FAFC"/>
+      </g>
+
+      <!-- Brand Title + Version Chip -->
+      <text x="82" y="47" fill="url(#brandGrad)" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.2">TriDock</text>
+      <rect x="276" y="17" width="112" height="28" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="332" y="36" text-anchor="middle" fill="#7DD3FC" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">PURE LINUX</text>
+
+      <!-- Headline -->
+      <text x="0" y="114" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.4">
+        Build, Sign &amp; Ship iOS · Android · HarmonyOS
+      </text>
+      <text x="0" y="148" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="400">
+        No Mac. No Xcode. Zero Python Dependencies.
+      </text>
+      <text x="0" y="174" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="400">
+        Built for Production CI &amp; AI Coding Agents.
+      </text>
+
+      <!-- Platform Capability Pills -->
+      <g transform="translate(0, 206)">
+        <rect x="0" y="0" width="218" height="36" rx="10" fill="#0C223B" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="18" cy="18" r="5" fill="#38BDF8"/>
+        <text x="32" y="23" fill="#E0F2FE" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">arm64-apple-ios IPA</text>
+
+        <rect x="230" y="0" width="176" height="36" rx="10" fill="#0B2A24" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="248" cy="18" r="5" fill="#34D399"/>
+        <text x="262" y="23" fill="#D1FAE5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">Android APK/AAB</text>
+
+        <rect x="418" y="0" width="194" height="36" rx="10" fill="#1A1D3D" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="436" cy="18" r="5" fill="#818CF8"/>
+        <text x="450" y="23" fill="#E0E7FF" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">HarmonyOS HAP/APP</text>
+      </g>
+
+      <!-- Secondary Feature Line -->
+      <g transform="translate(0, 264)">
+        <text x="0" y="16" fill="#64748B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+          .xcodeproj + CocoaPods · ld64.lld · zsign · Mach-O / DEX / HAP Audit · python3 -E -S
+        </text>
+      </g>
+    </g>
+
+    <!-- Right Architecture Card -->
+    <g transform="translate(768, 46)">
+      <rect x="0" y="0" width="440" height="328" rx="16" fill="url(#cardBg)" stroke="#334155" stroke-opacity="0.8" stroke-width="1.2"/>
+      <!-- Card Header -->
+      <rect x="0" y="0" width="440" height="40" rx="16" fill="#16223A"/>
+      <rect x="0" y="24" width="440" height="16" fill="#16223A"/>
+      <circle cx="22" cy="20" r="5" fill="#F87171"/>
+      <circle cx="40" cy="20" r="5" fill="#FBBF24"/>
+      <circle cx="58" cy="20" r="5" fill="#34D399"/>
+      <text x="228" y="24" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">linux-x86_64 · pure-linux pipeline</text>
+
+      <!-- Stage 1 -->
+      <g transform="translate(22, 58)">
+        <rect x="0" y="0" width="396" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="16" y="20" fill="#38BDF8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700">01  PLAN &amp; RESOLVE</text>
+        <text x="16" y="37" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5">Xcode 4-layer settings · CocoaPods · VFS</text>
+        <text x="380" y="28" text-anchor="end" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700">OK</text>
+      </g>
+
+      <!-- Stage 2 -->
+      <g transform="translate(22, 114)">
+        <rect x="0" y="0" width="396" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="16" y="20" fill="#818CF8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700">02  CROSS-COMPILE &amp; LINK</text>
+        <text x="16" y="37" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5">Clang + Swift + Bitcode · ld64.lld · .xcstrings</text>
+        <text x="380" y="28" text-anchor="end" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700">OK</text>
+      </g>
+
+      <!-- Stage 3 -->
+      <g transform="translate(22, 170)">
+        <rect x="0" y="0" width="396" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="16" y="20" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700">03  STRUCTURAL AUDIT</text>
+        <text x="16" y="37" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5">Mach-O arm64 / DEX / PANDA + SHA-256</text>
+        <text x="380" y="28" text-anchor="end" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700">PASS</text>
+      </g>
+
+      <!-- Stage 4 -->
+      <g transform="translate(22, 226)">
+        <rect x="0" y="0" width="396" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="16" y="20" fill="#FBBF24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700">04  ISOLATED SIGN &amp; INSTALL</text>
+        <text x="16" y="37" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5">zsign memfd · apksigner · pymobiledevice3</text>
+        <text x="380" y="28" text-anchor="end" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700">DONE</text>
+      </g>
+
+      <!-- Metric Footer Bar -->
+      <g transform="translate(22, 284)">
+        <rect x="0" y="0" width="192" height="28" rx="8" fill="#0C223B" stroke="#38BDF8" stroke-opacity="0.4"/>
+        <text x="96" y="18" text-anchor="middle" fill="#7DD3FC" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600">~10x Lower CI Cost</text>
+
+        <rect x="204" y="0" width="192" height="28" rx="8" fill="#0B2A24" stroke="#34D399" stroke-opacity="0.4"/>
+        <text x="300" y="18" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600">400+ Pods Proven</text>
+      </g>
+    </g>
+    
+  </g>
+</svg>

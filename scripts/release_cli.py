@@ -47,7 +47,7 @@ def verify_archive(path, root=ROOT):
             dest.chmod(member.mode & 0o755)
         launcher = ['node', str(base / 'bin/tridock.js')] if prefix == 'package' else [str(base / 'tridock')]
         for sub in ['--version', 'appctl --help', 'sign --help', 'project android --help', 'project harmony --help', 'project ios --help',
-                    'ios-cross inspect-project --help', 'config --help', 'distribute --help',
+                    'ios-cross inspect-project --help', 'sdk --help', 'config --help', 'distribute --help',
                     'env --help', 'inspect --help']:
             subprocess.run([*launcher, *sub.split()], cwd=tmp, stdout=subprocess.DEVNULL, check=True)
         for script in ('setup.sh', 'android.sh', 'ios.sh', 'harmony.sh'):

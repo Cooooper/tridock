@@ -10,6 +10,7 @@ import re
 import sqlite3
 import struct
 import plistlib
+import shutil
 from socketserver import ThreadingMixIn
 from zipfile import ZipFile
 import subprocess
@@ -176,21 +177,35 @@ def install(file, device, rec, tmp):
             require(re.search('"'+field+r'"\s*:\s*"?'+re.escape(rec[field])+r'"?\s*[,}]',dump),
                     'Harmony version mismatch')
     else:
-        # inspect_ipa has rejected traversal, duplicate names and symlinks.
-        with ZipFile(file) as z:
-            for member in z.infolist():
-                if member.filename.startswith('Payload/'):
-                    dest = Path(z.extract(member,tmp))
-                    if member.external_attr >> 16 & 0o111 and dest.is_file():
-                        dest.chmod(0o755)
-        app, = (tmp/'Payload').glob('*.app')
-        output = tmp/'apps.json'
-        invoke('xcrun','devicectl','device','install','app','--device',device,app)
-        invoke('xcrun','devicectl','device','info','apps','--device',device,
-               '--bundle-id',ident,'--json-output',output)
-        require(any((entry['bundleIdentifier'],entry['version'],entry['bundleVersion'])==
-                    (ident,rec['versionName'],rec['versionCode'])
-                    for entry in delivery.read(output)['result']['apps']),'iOS version mismatch')
+        if shutil.which('xcrun'):
+            # inspect_ipa has rejected traversal, duplicate names and symlinks.
+            with ZipFile(file) as z:
+                for member in z.infolist():
+                    if member.filename.startswith('Payload/'):
+                        dest = Path(z.extract(member,tmp))
+                        if member.external_attr >> 16 & 0o111 and dest.is_file():
+                            dest.chmod(0o755)
+            app, = (tmp/'Payload').glob('*.app')
+            output = tmp/'apps.json'
+            invoke('xcrun','devicectl','device','install','app','--device',device,app)
+            invoke('xcrun','devicectl','device','info','apps','--device',device,
+                   '--bundle-id',ident,'--json-output',output)
+            require(any((entry['bundleIdentifier'],entry['version'],entry['bundleVersion'])==
+                        (ident,rec['versionName'],rec['versionCode'])
+                        for entry in delivery.read(output)['result']['apps']),'iOS version mismatch')
+        elif shutil.which('pymobiledevice3'):
+            invoke('pymobiledevice3','apps','install','--udid',device,str(file))
+            apps_json = json.loads(invoke('pymobiledevice3','apps','list','--udid',device,'--type','User'))
+            entry = apps_json.get(ident) if isinstance(apps_json,dict) else None
+            require(isinstance(entry,dict) and
+                    str(entry.get('CFBundleShortVersionString',''))==rec['versionName'] and
+                    str(entry.get('CFBundleVersion',''))==rec['versionCode'],'iOS version mismatch')
+        elif shutil.which('ideviceinstaller'):
+            invoke('ideviceinstaller','-u',device,'-i',str(file))
+            listed = invoke('ideviceinstaller','-u',device,'-l')
+            require(ident in listed and rec['versionName'] in listed,'iOS version mismatch')
+        else:
+            require(False,'iOS USB install requires xcrun devicectl (macOS) or pymobiledevice3/ideviceinstaller + usbmuxd (Linux)')
 
 
 def consume(args, base, read):

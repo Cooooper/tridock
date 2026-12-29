@@ -24,7 +24,10 @@ tridock distribute apk --destination "$DEST_JSON" --input "$SIGNED_APK"   --sha2
 # Fetch & verify on a workstation
 tridock distribute fetch --destination "$DEST_JSON" --receipt "$WORK/install.json"   --sha256 "$SIGNED_SHA256" --out "$WORK/app.apk"
 
-# Download, verify signature, and install to a specific connected device (adb / devicectl / hdc)
+# Download, verify signature, and install to a specific connected device
+# - Android: adb
+# - HarmonyOS: hdc
+# - iOS: pymobiledevice3 / ideviceinstaller + usbmuxd (Linux) or xcrun devicectl (macOS)
 tridock distribute install --destination "$DEST_JSON" --receipt "$WORK/install.json"   --sha256 "$SIGNED_SHA256" --device "$SERIAL"
 
 # Revoke release immediately (download tickets return 410 Gone)

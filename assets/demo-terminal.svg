@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="TriDock Pure-Linux iOS Build, Sign and USB Install Demo">
+  <defs>
+    <style>
+      .t { font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; }
+      .p { fill: #38BDF8; font-weight: 700; }
+      .c { fill: #F1F5F9; }
+      .f { fill: #93C5FD; }
+      .ok { fill: #34D399; font-weight: 700; }
+      .dim { fill: #94A3B8; }
+      .hi { fill: #C4B5FD; font-weight: 600; }
+      .gold { fill: #FCD34D; font-weight: 600; }
+      @keyframes reveal {
+        0% { opacity: 0; transform: translateY(4px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      .s1 { animation: reveal 0.35s ease-out 0.1s both; }
+      .s2 { animation: reveal 0.35s ease-out 0.6s both; }
+      .s3 { animation: reveal 0.35s ease-out 1.2s both; }
+      .s4 { animation: reveal 0.35s ease-out 1.9s both; }
+      .s5 { animation: reveal 0.35s ease-out 2.5s both; }
+      .s6 { animation: reveal 0.35s ease-out 3.1s both; }
+      .s7 { animation: reveal 0.35s ease-out 3.7s both; }
+      .s8 { animation: reveal 0.35s ease-out 4.3s both; }
+      .s9 { animation: reveal 0.35s ease-out 4.9s both; }
+      .cur { animation: blink 1s step-end infinite; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="460" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <path d="M 0 14 Q 0 0 14 0 L 946 0 Q 960 0 960 14 L 960 40 L 0 40 Z" fill="#161B22"/>
+  <line x1="0" y1="40" x2="960" y2="40" stroke="#30363D" stroke-width="1"/>
+  <circle cx="24" cy="20" r="6" fill="#FF5F56"/>
+  <circle cx="44" cy="20" r="6" fill="#FFBD2E"/>
+  <circle cx="64" cy="20" r="6" fill="#27C93F"/>
+  <text x="480" y="25" text-anchor="middle" class="t dim" font-size="12.5">runner@ubuntu-24.04-x86_64: ~/workspace/myapp — TriDock v0.6.0</text>
+
+  <!-- Step 1: uname -->
+  <g class="s1">
+    <text x="26" y="74" class="t"><tspan class="p">$</tspan><tspan class="c"> uname -sm &amp;&amp; tridock --version</tspan></text>
+    <text x="26" y="96" class="t dim">Linux x86_64 · tridock 0.6.0 (Python 3.12 stdlib-only)</text>
+  </g>
+
+  <!-- Step 2: sdk inspect -->
+  <g class="s2">
+    <text x="26" y="130" class="t"><tspan class="p">$</tspan><tspan class="c"> tridock sdk inspect </tspan><tspan class="f">--min-os 15.0</tspan></text>
+    <text x="26" y="152" class="t"><tspan class="ok">✓</tspan><tspan class="dim"> iPhoneOS.sdk </tspan><tspan class="hi">18.2</tspan><tspan class="dim"> verified · Clang VFS overlay + normalized .tbd cache ready</tspan></text>
+  </g>
+
+  <!-- Step 3: appctl build -->
+  <g class="s3">
+    <text x="26" y="186" class="t"><tspan class="p">$</tspan><tspan class="c"> tridock appctl build </tspan><tspan class="f">--config apps.json --profile ios-release --project ./MyApp --out ./out</tspan></text>
+  </g>
+  <g class="s4">
+    <text x="26" y="208" class="t"><tspan class="ok">✓</tspan><tspan class="dim"> CocoaPods resolved (</tspan><tspan class="hi">400+ Pods</tspan><tspan class="dim">) · 4-layer Xcode buildSettings merged</tspan></text>
+    <text x="26" y="230" class="t"><tspan class="ok">✓</tspan><tspan class="dim"> Compiled ObjC/C++/Swift -&gt; </tspan><tspan class="hi">arm64-apple-ios</tspan><tspan class="dim"> · LLVM Bitcode materialized</tspan></text>
+  </g>
+  <g class="s5">
+    <text x="26" y="252" class="t"><tspan class="ok">✓</tspan><tspan class="dim"> Linked via </tspan><tspan class="gold">ld64.lld</tspan><tspan class="dim"> · Fat frameworks thinned · .xcstrings &amp; Assets.car packed</tspan></text>
+    <text x="26" y="274" class="t"><tspan class="ok">✓</tspan><tspan class="dim"> Mach-O audit </tspan><tspan class="ok">PASS</tspan><tspan class="dim">: thin arm64 | platform=ios | minos=15.0 | </tspan><tspan class="hi">232.4 MB</tspan><tspan class="dim"> (5m 48s)</tspan></text>
+  </g>
+
+  <!-- Step 4: isolated sign -->
+  <g class="s6">
+    <text x="26" y="308" class="t"><tspan class="p">$</tspan><tspan class="c"> tridock appctl sign </tspan><tspan class="f">--receipt ./out/receipt.json --signing /run/secrets/sign.json --out ./signed</tspan></text>
+  </g>
+  <g class="s7">
+    <text x="26" y="330" class="t"><tspan class="ok">✓</tspan><tspan class="dim"> Linux </tspan><tspan class="gold">zsign</tspan><tspan class="dim"> inside-out signed (nested frameworks + binary via memfd) · </tspan><tspan class="ok">LC_CODE_SIGNATURE verified</tspan></text>
+  </g>
+
+  <!-- Step 5: USB install on Linux -->
+  <g class="s8">
+    <text x="26" y="364" class="t"><tspan class="p">$</tspan><tspan class="c"> tridock distribute install </tspan><tspan class="f">--receipt ./install.json --sha256 9f3c... --device 00008130-001A</tspan></text>
+    <text x="26" y="386" class="t"><tspan class="ok">✓</tspan><tspan class="dim"> Installed to iPhone over Linux USB (</tspan><tspan class="hi">pymobiledevice3</tspan><tspan class="dim">) · verified v1.0.0 (42)</tspan></text>
+  </g>
+
+  <!-- Ready prompt + blinking cursor -->
+  <g class="s9">
+    <text x="26" y="424" class="t"><tspan class="p">$</tspan><tspan class="dim"> # Zero Mac hardware. Zero Xcode. 100% auditable Linux delivery.</tspan></text>
+    <rect x="574" y="411" width="9" height="16" rx="1.5" fill="#38BDF8" class="cur"/>
+  </g>
+</svg>
