@@ -23,7 +23,7 @@ jobs:
           docker run --rm tridock:ci tridock appctl plan \
             --config /opt/tridock/examples/apps.json \
             --profile sample-ios --project /opt/tridock/samples/ios
-          docker run --rm tridock:ci python3 -E -S -m unittest discover -s /opt/tridock/tests
+          docker run --rm -w /opt/tridock tridock:ci python3 -E -S -m unittest discover -s tests
       - name: Push to GHCR
         if: github.event_name == 'push'
         env:
